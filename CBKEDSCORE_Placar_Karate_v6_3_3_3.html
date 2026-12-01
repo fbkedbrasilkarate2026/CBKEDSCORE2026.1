@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBKEDSCORE - Placar Eletrônico Oficial de Karatê</title>
+  <style>
+/* CSS Completo Embutido para Funcionamento 100% Offline (Sem Internet) */
+*, ::before, ::after { box-sizing: border-box; border-style: solid; border-width: 0; }
+body { margin: 0; line-height: 1.5; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.font-score { font-family: "Arial Narrow", "Impact", "Segoe UI", system-ui, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; }
+button { cursor: pointer; background-color: transparent; }
+img, svg { display: block; max-width: 100%; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.placeholder-red-200::placeholder { color: #fecaca; }
+.placeholder-blue-200::placeholder { color: #bfdbfe; }
+.placeholder-slate-400::placeholder { color: #94a3b8; }
+.accent-amber-500 { accent-color: #f59e0b; }
+.active\:scale-95:active { transform: scale(0.95); }
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.bg-amber-400 { background-color: rgb(251 191 36); }
+.bg-amber-500 { background-color: rgb(245 158 11); }
+.bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+.bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+.bg-black\/30 { background-color: rgba(0, 0, 0, 0.3); }
+.bg-black\/35 { background-color: rgba(0, 0, 0, 0.35); }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-blue-600 { background-color: rgb(37 99 235); }
+.bg-emerald-400 { background-color: rgb(52 211 153); }
+.bg-emerald-500 { background-color: rgb(16 185 129); }
+.bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
+.bg-emerald-600 { background-color: rgb(5 150 105); }
+.bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+.bg-indigo-600 { background-color: rgb(79 70 229); }
+.bg-indigo-600\/80 { background-color: rgba(79, 70, 229, 0.8); }
+.bg-red-600 { background-color: rgb(220 38 38); }
+.bg-red-950\/70 { background-color: rgba(69, 10, 10, 0.7); }
+.bg-red-950\/80 { background-color: rgba(69, 10, 10, 0.8); }
+.bg-rose-600 { background-color: rgb(225 29 72); }
+.bg-rose-950\/80 { background-color: rgba(76, 5, 25, 0.8); }
+.bg-slate-800 { background-color: rgb(30 41 59); }
+.bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
+.bg-slate-900 { background-color: rgb(15 23 42); }
+.bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+.bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.95); }
+.bg-slate-950 { background-color: rgb(2 6 23); }
+.bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+.bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+.bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.9); }
+.bg-slate-950\/95 { background-color: rgba(2, 6, 23, 0.95); }
+.bg-white { background-color: rgb(255 255 255); }
+.bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-2 { border-width: 2px; }
+.border-amber-400 { border-color: rgb(251 191 36); }
+.border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+.border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+.border-b { border-bottom-width: 1px; }
+.border-b-2 { border-bottom-width: 2px; }
+.border-b-4 { border-bottom-width: 4px; }
+.border-dashed { border-style: dashed; }
+.border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.4); }
+.border-emerald-400\/50 { border-color: rgba(52, 211, 153, 0.5); }
+.border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+.border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+.border-indigo-500\/40 { border-color: rgba(99, 102, 241, 0.4); }
+.border-red-500\/30 { border-color: rgba(239, 68, 68, 0.3); }
+.border-red-500\/40 { border-color: rgba(239, 68, 68, 0.4); }
+.border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
+.border-slate-700 { border-color: rgb(51 65 85); }
+.border-slate-800 { border-color: rgb(30 41 59); }
+.border-slate-800\/30 { border-color: rgba(30, 41, 59, 0.3); }
+.border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+.border-t { border-top-width: 1px; }
+.border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+.bottom-4 { bottom: 1rem; }
+.break-words { overflow-wrap: break-word; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-3 { grid-column: span 3 / span 3; }
+.col-span-5 { grid-column: span 5 / span 5; }
+.col-span-6 { grid-column: span 6 / span 6; }
+.col-span-7 { grid-column: span 7 / span 7; }
+.cursor-pointer { cursor: pointer; }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus\:border-amber-500:focus { border-color: rgb(245 158 11); }
+.focus\:border-indigo-400:focus { border-color: rgb(129 140 248); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, #fff); }
+.focus\:ring-amber-500:focus { --tw-ring-color: #f59e0b; }
+.focus\:ring-indigo-500:focus { --tw-ring-color: #6366f1; }
+.font-black { font-weight: 900; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-semibold { font-weight: 600; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.h-10 { height: 2.5rem; }
+.h-12 { height: 3rem; }
+.h-16 { height: 4rem; }
+.h-2 { height: 0.5rem; }
+.h-4 { height: 1rem; }
+.h-7 { height: 1.75rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.hidden { display: none; }
+.hover\:bg-amber-300:hover { background-color: rgb(252 211 77); }
+.hover\:bg-amber-400:hover { background-color: rgb(251 191 36); }
+.hover\:bg-amber-500:hover { background-color: rgb(245 158 11); }
+.hover\:bg-amber-500\/30:hover { background-color: rgba(245, 158, 11, 0.3); }
+.hover\:bg-emerald-500:hover { background-color: rgb(16 185 129); }
+.hover\:bg-indigo-500:hover { background-color: rgb(99 102 241); }
+.hover\:bg-indigo-600:hover { background-color: rgb(79 70 229); }
+.hover\:bg-red-500:hover { background-color: rgb(239 68 68); }
+.hover\:bg-red-900:hover { background-color: rgb(127 29 29); }
+.hover\:bg-rose-500:hover { background-color: rgb(244 63 94); }
+.hover\:bg-rose-900:hover { background-color: rgb(136 19 55); }
+.hover\:bg-rose-950:hover { background-color: rgb(76 5 25); }
+.hover\:bg-slate-700:hover { background-color: rgb(51 65 85); }
+.hover\:border-slate-600:hover { border-color: rgb(71 85 105); }
+.hover\:text-rose-200:hover { color: rgb(254 205 211); }
+.hover\:text-slate-950:hover { color: rgb(2 6 23); }
+.hover\:text-white:hover { color: rgb(255 255 255); }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-none { line-height: 1; }
+.leading-tight { line-height: 1.25; }
+@media (min-width: 1024px) { .lg\:col-span-4 { grid-column: span 4 / span 4; } }
+@media (min-width: 1024px) { .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .lg\:p-8 { padding: 2rem; } }
+@media (min-width: 1024px) { .lg\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; } }
+@media (min-width: 1024px) { .lg\:text-5xl { font-size: 3rem; line-height: 1; } }
+@media (min-width: 1024px) { .lg\:text-8xl { font-size: 6rem; line-height: 1; } }
+@media (min-width: 1024px) { .lg\:text-\[14rem\] { font-size: 14rem; line-height: 1; } }
+.max-h-\[92vh\] { max-height: 92vh; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-\[1600px\] { max-width: 1600px; }
+.max-w-lg { max-width: 32rem; }
+.max-w-md { max-width: 28rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+@media (min-width: 768px) { .md\:border-b-0 { border-bottom-width: 0px; } }
+@media (min-width: 768px) { .md\:border-r-2 { border-right-width: 2px; } }
+@media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+.my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+.object-contain { object-fit: contain; }
+.opacity-0 { opacity: 0; }
+.opacity-80 { opacity: 0.8; }
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+.p-0\.5 { padding: 0.125rem; }
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pointer-events-none { pointer-events: none; }
+.pr-2 { padding-right: 0.5rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-3 { padding-top: 0.75rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.relative { position: relative; }
+.right-4 { right: 1rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.select-none { user-select: none; }
+.self-end { align-self: flex-end; }
+.shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2), 0 1px 2px -1px rgba(0,0,0,0.2); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.35); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -4px rgba(0,0,0,0.3); }
+.shrink-0 { flex-shrink: 0; }
+@media (min-width: 640px) { .sm\:col-span-3 { grid-column: span 3 / span 3; } }
+@media (min-width: 640px) { .sm\:col-span-4 { grid-column: span 4 / span 4; } }
+@media (min-width: 640px) { .sm\:col-span-5 { grid-column: span 5 / span 5; } }
+@media (min-width: 640px) { .sm\:col-span-6 { grid-column: span 6 / span 6; } }
+@media (min-width: 640px) { .sm\:flex { display: flex; } }
+@media (min-width: 640px) { .sm\:flex-row { flex-direction: row; } }
+@media (min-width: 640px) { .sm\:gap-2 { gap: 0.5rem; } }
+@media (min-width: 640px) { .sm\:gap-3 { gap: 0.75rem; } }
+@media (min-width: 640px) { .sm\:gap-4 { gap: 1rem; } }
+@media (min-width: 640px) { .sm\:gap-5 { gap: 1.25rem; } }
+@media (min-width: 640px) { .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .sm\:h-10 { height: 2.5rem; } }
+@media (min-width: 640px) { .sm\:h-12 { height: 3rem; } }
+@media (min-width: 640px) { .sm\:h-16 { height: 4rem; } }
+@media (min-width: 640px) { .sm\:h-20 { height: 5rem; } }
+@media (min-width: 640px) { .sm\:h-8 { height: 2rem; } }
+@media (min-width: 640px) { .sm\:hidden { display: none; } }
+@media (min-width: 640px) { .sm\:inline { display: inline; } }
+@media (min-width: 640px) { .sm\:items-center { align-items: center; } }
+@media (min-width: 640px) { .sm\:p-3 { padding: 0.75rem; } }
+@media (min-width: 640px) { .sm\:p-4 { padding: 1rem; } }
+@media (min-width: 640px) { .sm\:p-6 { padding: 1.5rem; } }
+@media (min-width: 640px) { .sm\:p-8 { padding: 2rem; } }
+@media (min-width: 640px) { .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 640px) { .sm\:px-7 { padding-left: 1.75rem; padding-right: 1.75rem; } }
+@media (min-width: 640px) { .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; } }
+@media (min-width: 640px) { .sm\:py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } }
+@media (min-width: 640px) { .sm\:py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; } }
+@media (min-width: 640px) { .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; } }
+@media (min-width: 640px) { .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; } }
+@media (min-width: 640px) { .sm\:text-6xl { font-size: 3.75rem; line-height: 1; } }
+@media (min-width: 640px) { .sm\:text-7xl { font-size: 4.5rem; line-height: 1; } }
+@media (min-width: 640px) { .sm\:text-8xl { font-size: 6rem; line-height: 1; } }
+@media (min-width: 640px) { .sm\:text-\[11rem\] { font-size: 11rem; line-height: 1; } }
+@media (min-width: 640px) { .sm\:text-base { font-size: 1rem; line-height: 1.5rem; } }
+@media (min-width: 640px) { .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; } }
+@media (min-width: 640px) { .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; } }
+@media (min-width: 640px) { .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; } }
+@media (min-width: 640px) { .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; } }
+@media (min-width: 640px) { .sm\:w-10 { width: 2.5rem; } }
+@media (min-width: 640px) { .sm\:w-12 { width: 3rem; } }
+@media (min-width: 640px) { .sm\:w-16 { width: 4rem; } }
+@media (min-width: 640px) { .sm\:w-20 { width: 5rem; } }
+@media (min-width: 640px) { .sm\:w-8 { width: 2rem; } }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.text-7xl { font-size: 4.5rem; line-height: 1; }
+.text-\[10px\] { font-size: 10px; line-height: 1.3; }
+.text-\[11px\] { font-size: 11px; line-height: 1.35; }
+.text-\[7\.5rem\] { font-size: 7.5rem; line-height: 1; }
+.text-\[9px\] { font-size: 9px; line-height: 1.2; }
+.text-amber-200 { color: rgb(253 230 138); }
+.text-amber-300 { color: rgb(252 211 77); }
+.text-amber-400 { color: rgb(251 191 36); }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-emerald-400 { color: rgb(52 211 153); }
+.text-indigo-300 { color: rgb(165 180 252); }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-red-100 { color: rgb(254 226 226); }
+.text-red-200 { color: rgb(254 202 202); }
+.text-red-300 { color: rgb(252 165 165); }
+.text-blue-100 { color: rgb(219 234 254); }
+.text-rose-200 { color: rgb(254 205 211); }
+.text-rose-300 { color: rgb(253 164 175); }
+.text-slate-100 { color: rgb(241 245 249); }
+.text-slate-200 { color: rgb(226 232 240); }
+.text-slate-300 { color: rgb(203 213 225); }
+.text-slate-400 { color: rgb(148 163 184); }
+.text-slate-600 { color: rgb(71 85 105); }
+.text-slate-900 { color: rgb(15 23 42); }
+.text-slate-950 { color: rgb(2 6 23); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-white { color: rgb(255 255 255); }
+.text-white\/85 { color: rgba(255, 255, 255, 0.85); }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.transform { transform: translate(0, 0); }
+.transition { transition-property: all; transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-duration: 150ms; }
+.translate-y-2 { transform: translateY(0.5rem); }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uppercase { text-transform: uppercase; }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-14 { width: 3.5rem; }
+.w-16 { width: 4rem; }
+.w-2 { width: 0.5rem; }
+.w-24 { width: 6rem; }
+.w-4 { width: 1rem; }
+.w-7 { width: 1.75rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-full { width: 100%; }
+.w-screen { width: 100vw; }
+.z-20 { z-index: 20; }
+.z-50 { z-index: 50; }
+.z-\[100\] { z-index: 100; }
+.z-\[110\] { z-index: 110; }
+.z-\[120\] { z-index: 120; }
+.z-\[130\] { z-index: 130; }
+.z-\[140\] { z-index: 140; }
+.z-\[150\] { z-index: 150; }
+  </style>
+  <style>
+    :root {
+      --aka-color: #D32F2F;
+      --aka-dark: #9A0007;
+      --ao-color: #1565C0;
+      --ao-dark: #003C8F;
+      --shiro-color: #FFFFFF;
+      --shiro-border: #E2E8F0;
+    }
+
+    /* Cores oficiais garantidas para AKA (Vermelho) e AO (Azul) */
+    .bg-\[\#D32F2F\] {
+      background-color: #D32F2F !important;
+      background: linear-gradient(145deg, #E53935 0%, #C62828 65%, #9A0007 100%) !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-\[\#1565C0\] {
+      background-color: #1565C0 !important;
+      background: linear-gradient(145deg, #1E88E5 0%, #1565C0 65%, #003C8F 100%) !important;
+      color: #FFFFFF !important;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-score {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.88; }
+    }
+
+    .animate-alert {
+      animation: pulseGlow 1s infinite ease-in-out;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       TELA DE LOGIN OFFLINE (ADMINISTRADOR & VISITANTE)
+       ===================================================================== -->
+  <div id="login-screen" class="fixed inset-0 bg-slate-950 z-[150] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6">
+      
+      <!-- Cabeçalho com Brasão CBKED -->
+      <div class="flex flex-col items-center text-center space-y-2">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20260%22%20width%3D%22240%22%20height%3D%22260%22%3E%0A%20%20%3Cpolygon%20points%3D%2216%2C10%20224%2C10%20224%2C182%20120%2C250%2016%2C182%22%20fill%3D%22%230B7A3E%22%20stroke%3D%22%2316A34A%22%20stroke-width%3D%224%22/%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%2264%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2244%22%20letter-spacing%3D%222%22%3ECBKED%3C/text%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22148%22%20r%3D%2252%22%20fill%3D%22%231D3F8A%22/%3E%0A%20%20%3Cpolygon%20points%3D%22120%2C94%20206%2C148%20120%2C202%2034%2C148%22%20fill%3D%22%23FACC15%22%20opacity%3D%220.96%22/%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22148%22%20r%3D%2236%22%20fill%3D%22%231D3F8A%22/%3E%0A%20%20%3Cpath%20d%3D%22M84%2C136%20Q120%2C146%20156%2C158%22%20fill%3D%22none%22%20stroke%3D%22%23FACC15%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Cpath%20d%3D%22M92%2C98%20L114%2C98%20L114%2C136%20L154%2C94%20L180%2C94%20L136%2C140%20L182%2C196%20L154%2C196%20L116%2C148%20L114%2C150%20L114%2C196%20L92%2C196%20Z%22%20fill%3D%22%23FACC15%22%20stroke%3D%22%230B7A3E%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%0A%3C/svg%3E"
+          alt="Logo CBKED" class="w-16 h-16 rounded-2xl object-contain bg-slate-950 p-1 border border-emerald-400/50 shadow-lg" />
+        <h2 class="text-2xl font-black text-white tracking-tight">
+          CBKED<span class="text-amber-400">SCORE</span>
+        </h2>
+        <p class="text-xs text-slate-400">
+          Sistema Oficial de Placar de Karatê • <strong class="text-emerald-400">100% Offline</strong>
+        </p>
+      </div>
+
+      <!-- Seletor de Perfil de Acesso -->
+      <div class="grid grid-cols-2 gap-2.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+        <button type="button" id="tab-login-admin" onclick="selectLoginRole('admin')"
+          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all bg-amber-500 text-slate-950 shadow">
+          🛡️ Administrador
+        </button>
+        <button type="button" id="tab-login-visitor" onclick="selectLoginRole('visitor')"
+          class="py-3 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all text-slate-300 hover:text-white">
+          👁️ Visitante (Placar)
+        </button>
+      </div>
+
+      <!-- Descrição das Permissões do Perfil Selecionado -->
+      <div id="login-role-desc" class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-xs text-amber-200 space-y-1">
+        <div class="font-black uppercase text-amber-300">Acesso Total de Gerenciamento (Mesa / Árbitro)</div>
+        <div>Controla cronômetro, pontos, penalidades, categorias, resultados em PDF e senhas de acesso.</div>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="login-password-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+              Senha de Acesso (<span id="login-role-label">Administrador</span>)
+            </label>
+            <button type="button" onclick="toggleLoginPasswordVisibility()"
+              class="text-[11px] font-bold text-amber-400 hover:text-amber-300 px-2 py-0.5 rounded bg-slate-800">
+              👁️ Mostrar/Ocultar
+            </button>
+          </div>
+          <input id="login-password-input" type="password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+            placeholder="Digite a senha de acesso..."
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div id="login-error-msg" class="hidden p-3 rounded-xl bg-red-950/80 border border-red-500/40 text-xs font-bold text-red-200">
+          Senha incorreta. Tente novamente.
+        </div>
+
+        <button type="submit" id="login-submit-btn"
+          class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-all">
+          🔓 Entrar como Administrador
+        </button>
+
+      </form>
+
+      <!-- Dica das Senhas Iniciais -->
+      <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Admin: <strong class="text-slate-200">cbked2026</strong> • Visitante: <strong class="text-slate-200">senha gerada pelo Administrador</strong></span>
+        <span class="text-emerald-400 font-semibold">Múltiplas salas simultâneas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE GERENCIAMENTO DE SENHAS E COMPETIÇÕES SIMULTÂNEAS (ADMIN)
+       ===================================================================== -->
+  <div id="security-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[130] hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4 bg-slate-950">
+        <div>
+          <h3 class="text-lg font-black text-white">🔑 Gerenciar Senhas & Competições Simultâneas</h3>
+          <p class="text-xs text-slate-400">Cada senha de visitante cria uma competição/tatame independente ao mesmo tempo.</p>
+        </div>
+        <button onclick="closeSecurityModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+          ✕ Fechar
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Senha do Administrador -->
+        <form onsubmit="saveAdminPasswordOnly(event)" class="bg-slate-950 border border-amber-500/30 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-amber-400">🛡️ Senha Geral do Administrador</span>
+            <span class="text-[11px] text-slate-400">Acesso total a todas as competições e configurações</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="sec-admin-pass" type="text" required minlength="4" autocapitalize="none" autocorrect="off"
+              class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-amber-500" />
+            <button type="submit"
+              class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase shadow">
+              💾 Atualizar Admin
+            </button>
+          </div>
+        </form>
+
+        <!-- Criar Nova Senha de Visitante / Competição Simultânea -->
+        <form onsubmit="addVisitorCompetitionRoom(event)" class="bg-slate-950 border border-indigo-500/40 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-indigo-300">➕ Nova Senha de Visitante (Competição Simultânea)</span>
+            <span class="text-[11px] text-emerald-400 font-semibold">Placar isolado sem alterar configurações</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="new-room-label" type="text" required placeholder="Nome da Competição / Tatame (ex: Copa Tigre - Tatame 2)"
+              class="sm:col-span-6 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-indigo-400" />
+            <div class="sm:col-span-3 flex gap-1">
+              <input id="new-room-pass" type="text" required minlength="3" autocapitalize="none" autocorrect="off" placeholder="Senha"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-indigo-400" />
+              <button type="button" onclick="generateRandomVisitorPass()" title="Gerar senha automática"
+                class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-black">
+                🎲
+              </button>
+            </div>
+            <button type="submit"
+              class="sm:col-span-3 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase shadow">
+              + Gerar Acesso
+            </button>
+          </div>
+
+          <!-- Configurações iniciais travadas para essa competição -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Cor vs Shiro</label>
+              <select id="new-room-color" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-bold text-white">
+                <option value="aka">AKA (Vermelho)</option>
+                <option value="ao">AO (Azul)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Penalidades</label>
+              <select id="new-room-penalty" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-bold text-white">
+                <option value="separated">Separadas (Mubobi/Jogai/Comp.)</option>
+                <option value="accumulated_3">Acumuladas (Máx 3)</option>
+                <option value="accumulated_5">Acumuladas (Máx 5)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Tempo Padrão</label>
+              <select id="new-room-timer" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-bold text-white">
+                <option value="90">01:30 (90s)</option>
+                <option value="120" selected>02:00 (120s)</option>
+                <option value="180">03:00 (180s)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <!-- Lista de Competições / Senhas de Visitantes Ativas -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-slate-300">📋 Competições & Senhas de Visitantes Ativas</span>
+            <span id="visitor-rooms-count" class="text-[11px] font-bold text-amber-400">1 competição</span>
+          </div>
+          <div id="visitor-rooms-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       BARRA SUPERIOR DE NAVEGAÇÃO E SINCRONIZAÇÃO (OCULTA EM MODO TV TELA CHEIA)
+       ===================================================================== -->
+  <header id="top-nav-bar" class="bg-slate-900 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-50 shadow-lg">
+    <div class="flex items-center gap-2.5">
+      <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20260%22%20width%3D%22240%22%20height%3D%22260%22%3E%0A%20%20%3C%21--%20Borda%20externa%20verde%20--%3E%0A%20%20%3Cpolygon%20points%3D%2216%2C10%20224%2C10%20224%2C182%20120%2C250%2016%2C182%22%20fill%3D%22%230B7A3E%22%20stroke%3D%22%2316A34A%22%20stroke-width%3D%224%22/%3E%0A%20%20%3C%21--%20Texto%20CBKED%20--%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%2264%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2244%22%20letter-spacing%3D%222%22%3ECBKED%3C/text%3E%0A%20%20%3C%21--%20C%C3%ADrculo%20azul%20interno%20%28emblema%20central%29%20--%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22148%22%20r%3D%2252%22%20fill%3D%22%231D3F8A%22/%3E%0A%20%20%3C%21--%20Losango%20amarelo%20--%3E%0A%20%20%3Cpolygon%20points%3D%22120%2C94%20206%2C148%20120%2C202%2034%2C148%22%20fill%3D%22%23FACC15%22%20opacity%3D%220.96%22/%3E%0A%20%20%3C%21--%20Recorte%20azul%20no%20centro%20do%20losango%20para%20formar%20o%20globo%20--%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22148%22%20r%3D%2236%22%20fill%3D%22%231D3F8A%22/%3E%0A%20%20%3C%21--%20Faixa%20amarela%20inclinada%20--%3E%0A%20%20%3Cpath%20d%3D%22M84%2C136%20Q120%2C146%20156%2C158%22%20fill%3D%22none%22%20stroke%3D%22%23FACC15%22%20stroke-width%3D%225%22/%3E%0A%20%20%3C%21--%20Letra%20K%20estilizada%20em%20amarelo%20--%3E%0A%20%20%3Cpath%20d%3D%22M92%2C98%20L114%2C98%20L114%2C136%20L154%2C94%20L180%2C94%20L136%2C140%20L182%2C196%20L154%2C196%20L116%2C148%20L114%2C150%20L114%2C196%20L92%2C196%20Z%22%20fill%3D%22%23FACC15%22%20stroke%3D%22%230B7A3E%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%0A%3C/svg%3E" alt="Logo CBKED"
+        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain bg-slate-950 p-0.5 border border-emerald-400/50 shadow shrink-0" />
+      <div>
+        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-none">
+          CBKED<span class="text-amber-400">SCORE</span>
+        </h1>
+        <p class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+          <span id="sync-status-text">Sala: <strong id="active-room-badge" class="text-amber-300">Principal</strong></span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Alternador de Visualização -->
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <div class="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center">
+        <button id="btn-mode-admin" onclick="setViewMode('admin')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow">
+          🎛️ Tela Admin
+        </button>
+        <button id="btn-mode-tv" onclick="setViewMode('tv')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white">
+          📺 Tela TV
+        </button>
+      </div>
+
+      <button onclick="openResultsModal()" title="Ver resultados salvos, registrar luta atual e enviar por e-mail"
+        class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition-all">
+        <span>📊 Resultados</span>
+        <span id="results-count-badge" class="px-1.5 py-0.5 rounded-full bg-black/30 text-[11px] font-black leading-none">0</span>
+      </button>
+
+      <button onclick="openTVWindow()" title="Abre a Tela de TV em outra aba ou janela sincronizada em tempo real"
+        class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+        </svg>
+        <span class="hidden sm:inline">Abrir TV em Nova Aba</span>
+        <span class="sm:hidden">Nova Aba TV</span>
+      </button>
+
+      <button id="btn-security-settings" onclick="openSecurityModal()" title="Gerenciar senhas de Administrador e Visitante"
+        class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all">
+        <span>🔑 Senhas</span>
+      </button>
+
+      <button onclick="logoutSession()" title="Sair e voltar para a tela de login"
+        class="px-3 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all">
+        <span>🚪 Sair</span>
+      </button>
+
+      <button onclick="toggleFullScreen()" title="Alternar Tela Cheia"
+        class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-all" aria-label="Tela Cheia">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- NOTIFICAÇÃO FLUTUANTE (Substitui alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO (Sem window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="confirm-title" class="text-lg font-extrabold text-white mb-2">Confirmar Ação</h3>
+      <p id="confirm-message" class="text-sm text-slate-300 mb-6">Deseja realmente executar esta ação?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm">
+          Cancelar
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VISÃO 1: PAINEL DE ADMINISTRAÇÃO (MESA / ÁRBITRO)
+       ===================================================================== -->
+  <main id="admin-view" class="flex-1 flex flex-col gap-3 p-2 sm:p-4 max-w-[1600px] w-full mx-auto">
+
+    <!-- BLOCO SUPERIOR: CRONÔMETRO, LOGO & CONFIGURAÇÕES RÁPIDAS -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+
+      <!-- 1. LOGO DA ORGANIZAÇÃO & CATEGORIA (4 colunas) -->
+      <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-3 shadow">
+        <div class="flex items-center gap-3">
+          <!-- Preview da Logo -->
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950 border border-slate-700 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+            <img id="admin-logo-preview" src="" alt="Logo Organização" class="w-full h-full object-contain hidden p-1" />
+            <div id="admin-logo-fallback" class="flex flex-col items-center justify-center text-center p-1">
+              <span class="text-2xl">🥋</span>
+              <span class="text-[9px] font-bold text-slate-400 uppercase leading-tight">Logo Evento</span>
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Organização / Campeonato
+            </label>
+            <input id="input-org-name" type="text" placeholder="Ex: Campeonato Estadual de Karatê"
+              oninput="updateField('orgName', this.value)"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:border-amber-500 mb-2" />
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+                <span>🖼️ Upload Logo</span>
+                <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+              </label>
+              <button id="btn-remove-logo" onclick="removeLogo()" class="hidden px-2 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 text-xs font-semibold">
+                Remover
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoria Atual -->
+        <div class="pt-2 border-t border-slate-800">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              Categoria / Tatame
+            </label>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="input-category" type="text" placeholder="Ex: Kumite Sênior Masculino -75kg | Tatame 1"
+              oninput="updateField('category', this.value)"
+              class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CRONÔMETRO CENTRAL DA LUTA (4 colunas) -->
+      <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between gap-2 shadow">
+        <div class="w-full flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">⏱️ Tempo de Luta</span>
+          <div class="flex items-center gap-1">
+            <button onclick="setTimerPreset(90)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-extrabold transition">1:30</button>
+            <button onclick="setTimerPreset(120)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-extrabold transition">2:00</button>
+            <button onclick="setTimerPreset(180)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-extrabold transition">3:00</button>
+          </div>
+        </div>
+
+        <!-- Visor Digital do Cronômetro -->
+        <div id="admin-timer-box" class="w-full py-2 px-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center relative">
+          <div id="admin-timer-display" class="font-score text-5xl sm:text-6xl font-bold tracking-wider text-emerald-400 leading-none">
+            02:00
+          </div>
+          <div id="admin-timer-alert-label" class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mt-1 h-4">
+            PRONTO
+          </div>
+        </div>
+
+        <!-- Controles Iniciar / Pausar / Resetar / Tempo Manual -->
+        <div class="w-full grid grid-cols-12 gap-2">
+          <button id="btn-timer-toggle" onclick="toggleTimer()"
+            class="col-span-6 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-sm uppercase tracking-wide shadow flex items-center justify-center gap-1.5 transition">
+            <span>▶ INICIAR</span>
+          </button>
+          <button onclick="resetTimer()"
+            class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-bold text-xs uppercase transition">
+            ↺ Reset
+          </button>
+          <button onclick="playBuzzerSound('horn')" title="Tocar buzina manual"
+            class="col-span-3 py-2.5 px-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs uppercase transition">
+            📢 Som
+          </button>
+        </div>
+
+        <!-- Inserção Manual de Tempo -->
+        <div class="w-full flex items-center gap-1.5 pt-1 border-t border-slate-800">
+          <span class="text-[11px] text-slate-400 font-semibold shrink-0">Manual:</span>
+          <input id="manual-min" type="number" min="0" max="59" value="2" aria-label="Minutos"
+            class="w-14 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center text-xs font-bold text-white" />
+          <span class="font-bold text-slate-400">:</span>
+          <input id="manual-sec" type="number" min="0" max="59" value="00" aria-label="Segundos"
+            class="w-14 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center text-xs font-bold text-white" />
+          <button onclick="applyManualTimer()"
+            class="flex-1 py-1 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-400 transition">
+            Aplicar Tempo
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. CONFIGURAÇÕES DE REGRAS, CORES, PENALIDADES & NOVA LUTA (4 colunas) -->
+      <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-2.5 shadow">
+        <!-- Cor do Oponente do Shiro (AKA Vermelho vs AO Azul) e Inversão de Lados -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Cor vs Shiro (Branco)</span>
+            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+              <button id="btn-color-aka" onclick="setOpponentColor('aka')"
+                class="px-3 py-1 rounded-lg text-xs font-black transition bg-red-600 text-white shadow">
+                AKA (Vermelho)
+              </button>
+              <button id="btn-color-ao" onclick="setOpponentColor('ao')"
+                class="px-3 py-1 rounded-lg text-xs font-black transition text-slate-400 hover:text-white">
+                AO (Azul)
+              </button>
+            </div>
+          </div>
+
+          <button onclick="swapSides()" title="Inverter lado esquerdo e direito na tela"
+            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition self-end">
+            ⇄ Inverter Lados
+          </button>
+        </div>
+
+        <!-- Modo de Penalidades (Separadas vs Acumuladas 3 ou 5) -->
+        <div class="pt-2 border-t border-slate-800">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sistema de Penalidades</span>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300 cursor-pointer">
+              <input id="toggle-8pt-rule" type="checkbox" checked onchange="updateField('auto8PtRule', this.checked)" class="rounded accent-amber-500" />
+              <span>Alerta 8 pts (Kachi)</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btn-pen-separated" onclick="setPenaltyConfig('separated', 5)"
+              class="py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition bg-amber-500 text-slate-950 border-amber-400">
+              Separadas
+            </button>
+            <button id="btn-pen-acc3" onclick="setPenaltyConfig('accumulated', 3)"
+              class="py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600">
+              Acumul. (3)
+            </button>
+            <button id="btn-pen-acc5" onclick="setPenaltyConfig('accumulated', 5)"
+              class="py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600">
+              Acumul. (5)
+            </button>
+          </div>
+        </div>
+
+        <!-- Botões Salvar Resultado & Nova Luta -->
+        <div class="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2">
+          <button onclick="saveCurrentFightResult()"
+            class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-black uppercase tracking-wide shadow transition">
+            💾 Salvar Resultado
+          </button>
+          <button onclick="confirmNewFight()"
+            class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-black uppercase tracking-wide shadow transition">
+            🔄 Nova Luta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ÁREA DIVIDIDA AO MEIO (50% / 50%) - CONTROLE DOS DOIS COMPETIDORES
+         =================================================================== -->
+    <section id="admin-split-arena" class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1">
+      <div id="admin-left-slot" class="flex flex-col"></div>
+      <div id="admin-right-slot" class="flex flex-col"></div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       VISÃO 2: TELA DE TV / TELÃO PÚBLICO (LIMPA, GIGANTE E ALTO CONTRASTE)
+       ===================================================================== -->
+  <main id="tv-view" class="hidden flex-1 flex-col h-screen w-screen overflow-hidden relative select-none">
+
+    <!-- CABEÇALHO FLUTUANTE / SUPERIOR DA TV -->
+    <div class="w-full bg-slate-950/95 border-b-2 border-slate-800 px-4 sm:px-8 py-2 sm:py-3 flex items-center justify-between gap-4 z-20 shadow-2xl">
+      <!-- Esquerda: Organização e Logo -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden shrink-0 p-1">
+          <img id="tv-logo-img" src="" alt="Logo" class="w-full h-full object-contain hidden" />
+          <span id="tv-logo-fallback" class="text-2xl sm:text-4xl">🥋</span>
+        </div>
+        <div class="min-w-0">
+          <div id="tv-org-name" class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-400 truncate">
+            CAMPEONATO OFICIAL DE KARATÊ
+          </div>
+          <div id="tv-category-name" class="text-base sm:text-2xl lg:text-3xl font-black text-white tracking-tight truncate">
+            KUMITE INDIVIDUAL
+          </div>
+        </div>
+      </div>
+
+      <!-- Centro/Direita: Cronômetro Gigante na TV -->
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <div id="tv-timer-status-badge" class="hidden sm:flex flex-col items-end">
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">TEMPO DE LUTA</span>
+          <span id="tv-timer-substatus" class="text-xs font-black uppercase text-emerald-400">EM ANDAMENTO</span>
+        </div>
+
+        <div id="tv-timer-box" class="bg-slate-900 border-2 border-slate-700 rounded-2xl px-4 sm:px-7 py-1.5 sm:py-2 shadow-inner flex items-center justify-center">
+          <span id="tv-timer-display" class="font-score text-5xl sm:text-7xl lg:text-8xl font-bold tracking-wider text-emerald-400 leading-none">
+            02:00
+          </span>
+        </div>
+
+        <!-- Botões discretos na TV: Voltar ao Admin e Sair/Login -->
+        <div class="flex items-center gap-1.5">
+          <button id="tv-exit-btn" onclick="setViewMode('admin')" title="Voltar para Painel Admin"
+            class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition">
+            ⚙️
+          </button>
+          <button id="tv-logout-btn" onclick="logoutSession()" title="Sair / Trocar Perfil de Acesso"
+            class="px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-rose-950 text-slate-300 hover:text-rose-200 text-xs font-bold border border-slate-700 transition">
+            🚪 Sair
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORPO DIVIDIDO 50% / 50% DA TELA DE TV -->
+    <div id="tv-split-arena" class="flex-1 grid grid-cols-1 md:grid-cols-2 w-full h-full overflow-hidden">
+      <div id="tv-left-slot" class="h-full w-full flex flex-col"></div>
+      <div id="tv-right-slot" class="h-full w-full flex flex-col"></div>
+    </div>
+  </main>
+
+  
+  <!-- =====================================================================
+       MODAL DE RESULTADOS SALVOS, VISUALIZAÇÃO E ENVIO POR E-MAIL
+       ===================================================================== -->
+  <div id="results-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[120] hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Cabeçalho do Modal -->
+      <div class="px-4 sm:px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20260%22%20width%3D%22240%22%20height%3D%22260%22%3E%0A%20%20%3C%21--%20Borda%20externa%20verde%20--%3E%0A%20%20%3Cpolygon%20points%3D%2216%2C10%20224%2C10%20224%2C182%20120%2C250%2016%2C182%22%20fill%3D%22%230B7A3E%22%20stroke%3D%22%2316A34A%22%20stroke-width%3D%224%22/%3E%0A%20%20%3C%21--%20Texto%20CBKED%20--%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%2264%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2244%22%20letter-spacing%3D%222%22%3ECBKED%3C/text%3E%0A%20%20%3C%21--%20C%C3%ADrculo%20azul%20interno%20%28emblema%20central%29%20--%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22148%22%20r%3D%2252%22%20fill%3D%22%231D3F8A%22/%3E%0A%20%20%3C%21--%20Losango%20amarelo%20--%3E%0A%20%20%3Cpolygon%20points%3D%22120%2C94%20206%2C148%20120%2C202%2034%2C148%22%20fill%3D%22%23FACC15%22%20opacity%3D%220.96%22/%3E%0A%20%20%3C%21--%20Recorte%20azul%20no%20centro%20do%20losango%20para%20formar%20o%20globo%20--%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22148%22%20r%3D%2236%22%20fill%3D%22%231D3F8A%22/%3E%0A%20%20%3C%21--%20Faixa%20amarela%20inclinada%20--%3E%0A%20%20%3Cpath%20d%3D%22M84%2C136%20Q120%2C146%20156%2C158%22%20fill%3D%22none%22%20stroke%3D%22%23FACC15%22%20stroke-width%3D%225%22/%3E%0A%20%20%3C%21--%20Letra%20K%20estilizada%20em%20amarelo%20--%3E%0A%20%20%3Cpath%20d%3D%22M92%2C98%20L114%2C98%20L114%2C136%20L154%2C94%20L180%2C94%20L136%2C140%20L182%2C196%20L154%2C196%20L116%2C148%20L114%2C150%20L114%2C196%20L92%2C196%20Z%22%20fill%3D%22%23FACC15%22%20stroke%3D%22%230B7A3E%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%0A%3C/svg%3E" alt="CBKED" class="w-9 h-9 rounded-xl object-contain bg-slate-900 p-0.5 border border-emerald-400/40" />
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white leading-tight">
+              CBKED<span class="text-amber-400">SCORE</span> • Resultados das Categorias
+            </h3>
+            <p class="text-xs text-slate-400">Salve os resultados ao término das categorias, visualize e envie por e-mail.</p>
+          </div>
+        </div>
+        <button onclick="closeResultsModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+          ✕ Fechar
+        </button>
+      </div>
+
+      <!-- Corpo do Modal -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        
+        <!-- Barra de Ações Rápidas -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="saveCurrentFightResult()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black uppercase tracking-wide shadow transition">
+              💾 Salvar Luta Atual
+            </button>
+            <button onclick="exportResultsPdf()"
+              class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition shadow">
+              📕 Baixar Relatório (.PDF)
+            </button>
+            <button onclick="clearSavedResults()"
+              class="px-3.5 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 border border-red-500/30 text-red-200 text-xs font-bold transition">
+              🗑️ Limpar Tudo
+            </button>
+          </div>
+          <span id="results-total-label" class="text-xs font-bold text-amber-400">0 resultado(s) salvo(s)</span>
+        </div>
+
+        <!-- Bloco de Envio por E-mail -->
+        <div class="bg-slate-950 border border-indigo-500/30 rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-indigo-300">✉️ Enviar Resultados por E-mail</span>
+            <span class="text-[11px] text-slate-400">Abre seu aplicativo/webmail com o resumo pronto</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="email-to-input" type="email" placeholder="E-mail de destino (ex: secretaria@cbked.com.br)"
+              oninput="updateEmailPref('to', this.value)"
+              class="sm:col-span-5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-400" />
+            <input id="email-subject-input" type="text" placeholder="Assunto do e-mail"
+              oninput="updateEmailPref('subject', this.value)"
+              class="sm:col-span-4 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-400" />
+            <button onclick="sendResultsByEmail()"
+              class="sm:col-span-3 py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-black uppercase tracking-wide shadow transition">
+              📤 Enviar E-mail
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button onclick="copyResultsSummary()"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+              📋 Copiar Texto do Resumo
+            </button>
+            <span class="text-[11px] text-slate-400">Envie todos os resultados salvos ou clique em "E-mail" em um resultado específico.</span>
+          </div>
+        </div>
+
+        <!-- Lista de Resultados Salvos -->
+        <div id="saved-results-list" class="space-y-2.5"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA COMPLETA EM JAVASCRIPT (ESTADO, SYNC, ÁUDIO E RENDER)
+       ===================================================================== -->
+  <script>
+    
+    // =========================================================================
+    // CONTROLE DE ACESSO & MÚLTIPLAS COMPETIÇÕES SIMULTÂNEAS (SALAS ISOLADAS)
+    // =========================================================================
+    const AUTH_CREDS_KEY = 'cbkedscore_auth_creds_v2';
+    const AUTH_SESSION_KEY = 'cbkedscore_auth_session_v2';
+    let selectedLoginRole = 'admin';
+    const memoryStorageFallback = {};
+    let memorySessionFallback = null;
+
+    function safeStorageGet(key) {
+      try {
+        const v = localStorage.getItem(key);
+        if (v !== null) return v;
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key) ? memoryStorageFallback[key] : null;
+    }
+
+    function safeStorageSet(key, val) {
+      memoryStorageFallback[key] = val;
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function safeStorageRemove(key) {
+      delete memoryStorageFallback[key];
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    function getDefaultAuthCredentials() {
+      return {
+        adminPass: 'cbked2026',
+        visitorRooms: []
+      };
+    }
+
+    function getAuthCredentials() {
+      try {
+        const raw = safeStorageGet(AUTH_CREDS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.adminPass && Array.isArray(parsed.visitorRooms)) {
+            parsed.visitorRooms = parsed.visitorRooms.filter(r => !(r.id === 'default' && normalizePass(r.pass) === 'placar123'));
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const def = getDefaultAuthCredentials();
+      saveAuthCredentials(def);
+      return def;
+    }
+
+    function saveAuthCredentials(creds) {
+      safeStorageSet(AUTH_CREDS_KEY, JSON.stringify(creds));
+    }
+
+    function getSessionData() {
+      const urlP = new URLSearchParams(window.location.search);
+      const bodyRoom = document.body?.getAttribute('data-room-id');
+      if (document.body?.getAttribute('data-tv-tab') === '1' || urlP.get('mode') === 'tv' || window.location.hash === '#tv') {
+        return { role: 'tv_mirror', roomId: bodyRoom || urlP.get('room') || 'default' };
+      }
+      if (memorySessionFallback && memorySessionFallback.role) {
+        return memorySessionFallback;
+      }
+      try {
+        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.role) {
+            memorySessionFallback = parsed;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function setSessionData(data) {
+      memorySessionFallback = data || null;
+      try {
+        if (data) {
+          sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(data));
+        } else {
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function getCurrentSessionRole() {
+      const s = getSessionData();
+      return s ? s.role : null;
+    }
+
+    function getActiveRoomId() {
+      const s = getSessionData();
+      return (s && s.roomId) ? s.roomId : 'default';
+    }
+
+    function getRoomStorageKey(roomId = getActiveRoomId()) {
+      return roomId === 'default'
+        ? 'karate_scoreboard_state_v1'
+        : `karate_scoreboard_room_${roomId}`;
+    }
+
+    function getRoomChannelName(roomId = getActiveRoomId()) {
+      return `karate_scoreboard_channel_${roomId}`;
+    }
+
+    // Detecta se a aba foi aberta como Tela de TV dedicada
+    const urlParams = new URLSearchParams(window.location.search);
+    const isDedicatedTVTab = (
+      document.body?.getAttribute('data-tv-tab') === '1' ||
+      urlParams.get('mode') === 'tv' ||
+      window.location.hash === '#tv'
+    );
+
+    let STORAGE_KEY = getRoomStorageKey();
+    let CHANNEL_NAME = getRoomChannelName();
+    let syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    function attachRoomSyncChannel(roomId) {
+      STORAGE_KEY = getRoomStorageKey(roomId);
+      CHANNEL_NAME = getRoomChannelName(roomId);
+      if (syncChannel) {
+        try { syncChannel.close(); } catch (e) {}
+      }
+      syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+      if (syncChannel) {
+        syncChannel.onmessage = (event) => {
+          if (event.data && event.data.type === 'STATE_UPDATE') {
+            state = event.data.state;
+            renderAll();
+          }
+        };
+      }
+    }
+
+    function switchActiveRoom(roomId) {
+      const s = getSessionData();
+      if (!s) return;
+      s.roomId = roomId;
+      setSessionData(s);
+      attachRoomSyncChannel(roomId);
+      state = loadStateFromStorage();
+      lastSyncedRaw = null;
+      renderAll();
+    }
+
+    function toggleLoginPasswordVisibility() {
+      const passInput = document.getElementById('login-password-input');
+      if (!passInput) return;
+      passInput.type = passInput.type === 'password' ? 'text' : 'password';
+    }
+
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      const tabAdmin = document.getElementById('tab-login-admin');
+      const tabVisitor = document.getElementById('tab-login-visitor');
+      const descBox = document.getElementById('login-role-desc');
+      const roleLabel = document.getElementById('login-role-label');
+      const submitBtn = document.getElementById('login-submit-btn');
+      const errBox = document.getElementById('login-error-msg');
+      const passInput = document.getElementById('login-password-input');
+
+      if (errBox) errBox.classList.add('hidden');
+      if (passInput) {
+        passInput.value = '';
+        passInput.focus();
+      }
+
+      if (role === 'admin') {
+        tabAdmin.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all bg-amber-500 text-slate-950 shadow';
+        tabVisitor.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all text-slate-300 hover:text-white';
+        descBox.className = 'p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-xs text-amber-200 space-y-1';
+        descBox.innerHTML = '<div class="font-black uppercase text-amber-300">Acesso Total de Gerenciamento (Mesa / Árbitro)</div><div>Controla cronômetro, pontos, penalidades, configurações, resultados em PDF e senhas de múltiplas competições.</div>';
+        roleLabel.textContent = 'Administrador';
+        submitBtn.className = 'w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-all';
+        submitBtn.textContent = '🔓 Entrar como Administrador';
+      } else {
+        tabVisitor.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all bg-indigo-600 text-white shadow';
+        tabAdmin.className = 'py-3 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all text-slate-300 hover:text-white';
+        descBox.className = 'p-3.5 rounded-2xl bg-indigo-500/15 border border-indigo-500/40 text-xs text-indigo-300 space-y-1';
+        descBox.innerHTML = '<div class="font-black uppercase text-white">Acesso Operacional da Competição (Visitante)</div><div>Entre com a senha da sua competição para operar o placar, atletas e logo sem alterar configurações gerais.</div>';
+        roleLabel.textContent = 'Senha da Competição (Visitante)';
+        submitBtn.className = 'w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-black text-sm uppercase tracking-wider shadow-lg transition-all';
+        submitBtn.textContent = '🥋 Entrar na Competição (Placar)';
+      }
+    }
+
+    function normalizePass(str) {
+      return String(str || '').trim().toLowerCase();
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const rawInput = document.getElementById('login-password-input')?.value || '';
+      const inputNorm = normalizePass(rawInput);
+      const creds = getAuthCredentials();
+      const errBox = document.getElementById('login-error-msg');
+
+      if (selectedLoginRole === 'admin') {
+        if (inputNorm === normalizePass(creds.adminPass)) {
+          setSessionData({ role: 'admin', roomId: 'default' });
+          switchActiveRoom('default');
+          applyRoleAccessControl();
+          showToast('🛡️ Bem-vindo, Administrador!', 'success');
+        } else {
+          errBox.textContent = 'Senha de Administrador incorreta.';
+          errBox.classList.remove('hidden');
+        }
+      } else {
+        const matchedRoom = creds.visitorRooms.find(r => normalizePass(r.pass) === inputNorm);
+
+        if (matchedRoom) {
+          setSessionData({ role: 'visitor', roomId: matchedRoom.id });
+          switchActiveRoom(matchedRoom.id);
+          applyRoleAccessControl();
+          showToast(`🥋 Conectado à competição: ${matchedRoom.label}`, 'success');
+        } else {
+          errBox.textContent = 'Senha de visitante inválida ou ainda não gerada. Solicite a senha da competição ao Administrador.';
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    function logoutSession() {
+      setSessionData(null);
+      const loginScreen = document.getElementById('login-screen');
+      if (loginScreen) {
+        loginScreen.classList.remove('hidden');
+        loginScreen.classList.add('flex');
+      }
+      selectLoginRole('admin');
+    }
+
+    function applyRoleAccessControl() {
+      const role = getCurrentSessionRole();
+      const loginScreen = document.getElementById('login-screen');
+      const topNav = document.getElementById('top-nav-bar');
+      const tvExitBtn = document.getElementById('tv-exit-btn');
+
+      if (!role) {
+        if (loginScreen) {
+          loginScreen.classList.remove('hidden');
+          loginScreen.classList.add('flex');
+        }
+        return;
+      }
+
+      if (loginScreen) {
+        loginScreen.classList.add('hidden');
+        loginScreen.classList.remove('flex');
+      }
+
+      const secBtn = document.getElementById('btn-security-settings');
+      if (role === 'visitor') {
+        if (topNav) topNav.classList.remove('hidden');
+        if (secBtn) secBtn.classList.add('hidden');
+        if (tvExitBtn) tvExitBtn.classList.remove('hidden');
+        setViewMode('admin');
+      } else if (role === 'tv_mirror') {
+        if (topNav) topNav.classList.add('hidden');
+        if (tvExitBtn) tvExitBtn.classList.add('hidden');
+        setViewMode('tv');
+      } else {
+        if (topNav) topNav.classList.remove('hidden');
+        if (secBtn) secBtn.classList.remove('hidden');
+        if (tvExitBtn) tvExitBtn.classList.remove('hidden');
+        setViewMode('admin');
+      }
+    }
+
+    function isAdminAuthorized() {
+      return getCurrentSessionRole() === 'admin';
+    }
+
+    function canOperateScoreboard() {
+      const role = getCurrentSessionRole();
+      return role === 'admin' || role === 'visitor';
+    }
+
+    function canChangeSettings() {
+      return getCurrentSessionRole() === 'admin';
+    }
+
+    function generateRandomVisitorPass() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const input = document.getElementById('new-room-pass');
+      if (input) input.value = `karate${num}`;
+    }
+
+    function openSecurityModal() {
+      if (!isAdminAuthorized()) {
+        showToast('Acesso restrito ao Administrador.', 'error');
+        return;
+      }
+      const creds = getAuthCredentials();
+      document.getElementById('sec-admin-pass').value = creds.adminPass;
+      renderVisitorRoomsList();
+      const modal = document.getElementById('security-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSecurityModal() {
+      const modal = document.getElementById('security-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAdminPasswordOnly(event) {
+      event.preventDefault();
+      if (!isAdminAuthorized()) return;
+      const adminPass = (document.getElementById('sec-admin-pass').value || '').trim();
+      if (adminPass.length < 4) {
+        showToast('Use ao menos 4 caracteres para a senha do Administrador.', 'warning');
+        return;
+      }
+      const creds = getAuthCredentials();
+      creds.adminPass = adminPass;
+      saveAuthCredentials(creds);
+      showToast('🛡️ Senha do Administrador atualizada!', 'success');
+    }
+
+    function addVisitorCompetitionRoom(event) {
+      event.preventDefault();
+      if (!isAdminAuthorized()) return;
+      const label = (document.getElementById('new-room-label').value || '').trim();
+      const pass = (document.getElementById('new-room-pass').value || '').trim();
+      const color = document.getElementById('new-room-color').value || 'aka';
+      const penSelect = document.getElementById('new-room-penalty').value || 'separated';
+      const timerSec = parseInt(document.getElementById('new-room-timer').value, 10) || 120;
+
+      if (!label || pass.length < 3) {
+        showToast('Informe o nome da competição e uma senha com pelo menos 3 caracteres.', 'warning');
+        return;
+      }
+
+      const creds = getAuthCredentials();
+      if (normalizePass(pass) === normalizePass(creds.adminPass) || creds.visitorRooms.some(r => normalizePass(r.pass) === normalizePass(pass))) {
+        showToast('Essa senha já está em uso! Escolha outra senha para não haver conflito.', 'error');
+        return;
+      }
+
+      const roomId = 'comp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      creds.visitorRooms.push({
+        id: roomId,
+        label,
+        pass,
+        createdAt: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveAuthCredentials(creds);
+
+      const roomState = structuredClone(defaultState);
+      roomState.category = label;
+      roomState.opponentColor = color;
+      roomState.fighters.opponent.name = color === 'ao' ? 'ATLETA AO' : 'ATLETA AKA';
+      if (penSelect === 'accumulated_3') {
+        roomState.penaltyMode = 'accumulated';
+        roomState.accumulatedMax = 3;
+      } else if (penSelect === 'accumulated_5') {
+        roomState.penaltyMode = 'accumulated';
+        roomState.accumulatedMax = 5;
+      } else {
+        roomState.penaltyMode = 'separated';
+        roomState.accumulatedMax = 5;
+      }
+      roomState.timerDuration = timerSec;
+      roomState.timerRemaining = timerSec;
+
+      safeStorageSet(getRoomStorageKey(roomId), JSON.stringify(roomState));
+
+      document.getElementById('new-room-label').value = '';
+      document.getElementById('new-room-pass').value = '';
+      renderVisitorRoomsList();
+      showToast(`✅ Competição "${label}" criada com senha "${pass}"!`, 'success');
+    }
+
+    function updateVisitorRoomPass(roomId, newPass) {
+      if (!isAdminAuthorized()) return;
+      const trimmed = (newPass || '').trim();
+      if (trimmed.length < 3) {
+        showToast('A senha deve ter ao menos 3 caracteres.', 'warning');
+        return;
+      }
+      const creds = getAuthCredentials();
+      if (normalizePass(trimmed) === normalizePass(creds.adminPass) || creds.visitorRooms.some(r => r.id !== roomId && normalizePass(r.pass) === normalizePass(trimmed))) {
+        showToast('Esta senha já está em uso por outra competição.', 'error');
+        renderVisitorRoomsList();
+        return;
+      }
+      const room = creds.visitorRooms.find(r => r.id === roomId);
+      if (room) {
+        room.pass = trimmed;
+        saveAuthCredentials(creds);
+        showToast(`🔑 Senha de "${room.label}" alterada para: ${trimmed}`, 'success');
+      }
+    }
+
+    function deleteVisitorRoom(roomId) {
+      if (!isAdminAuthorized() || roomId === 'default') return;
+      const creds = getAuthCredentials();
+      creds.visitorRooms = creds.visitorRooms.filter(r => r.id !== roomId);
+      saveAuthCredentials(creds);
+      safeStorageRemove(getRoomStorageKey(roomId));
+      if (getActiveRoomId() === roomId) {
+        switchActiveRoom('default');
+      }
+      renderVisitorRoomsList();
+      showToast('Competição removida.', 'info');
+    }
+
+    function renderVisitorRoomsList() {
+      const creds = getAuthCredentials();
+      const activeId = getActiveRoomId();
+      const countEl = document.getElementById('visitor-rooms-count');
+      const container = document.getElementById('visitor-rooms-list');
+      if (countEl) countEl.textContent = `${creds.visitorRooms.length} competição(ões) ativa(s)`;
+      if (!container) return;
+
+      if (creds.visitorRooms.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl bg-slate-950/60 border border-dashed border-slate-800 text-center text-xs text-slate-400">
+            Nenhuma senha de visitante gerada ainda. Use o formulário acima para criar uma competição e gerar a senha de acesso.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = creds.visitorRooms.map(room => {
+        const isCurrent = room.id === activeId;
+        return `
+          <div class="p-3 rounded-2xl bg-slate-950 border ${isCurrent ? 'border-amber-400' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="font-black text-xs sm:text-sm text-white truncate">${escapeHtml(room.label)}</span>
+                ${isCurrent ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black uppercase">Em Visualização</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">
+                Placar independente • Visitante opera pontos/atletas/logo sem alterar regras
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-xl px-2 py-1">
+                <span class="text-[10px] font-bold text-slate-400">Senha:</span>
+                <input type="text" value="${escapeHtml(room.pass)}" autocapitalize="none" autocorrect="off"
+                  onchange="updateVisitorRoomPass('${room.id}', this.value)"
+                  class="w-24 bg-transparent text-xs font-black text-indigo-300 focus:outline-none" />
+              </div>
+
+              ${!isCurrent ? `
+                <button type="button" onclick="switchActiveRoom('${room.id}'); closeSecurityModal(); showToast('Visualizando: ${escapeHtml(room.label)}', 'info');"
+                  class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+                  👁️ Abrir Placar
+                </button>
+              ` : ''}
+
+              ${room.id !== 'default' ? `
+                <button type="button" onclick="deleteVisitorRoom('${room.id}')" title="Excluir competição"
+                  class="px-2.5 py-1.5 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-300 text-xs font-bold">
+                  🗑️
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Estado padrão inicial do placar
+    const defaultState = {
+      orgName: 'FEDERAÇÃO DE KARATÊ • KUMITE',
+      category: 'Kumite Individual • Categoria Geral',
+      logoDataUrl: '',
+      opponentColor: 'aka',
+      swappedSides: false,
+      auto8PtRule: true,
+      penaltyMode: 'separated',
+      accumulatedMax: 5,
+      timerDuration: 120,
+      timerRemaining: 120,
+      timerRunning: false,
+      timerEndTimestamp: null,
+      lastBuzzed15: false,
+      lastBuzzedZero: false,
+      fighters: {
+        shiro: {
+          name: 'ATLETA SHIRO',
+          club: '',
+          score: 0,
+          senshu: false,
+          winner: false,
+          penaltiesSep: {
+            mubobi: 0,
+            jogai: 0,
+            contactBehavior: 0
+          },
+          penaltiesAcc: 0
+        },
+        opponent: {
+          name: 'ATLETA AKA',
+          club: '',
+          score: 0,
+          senshu: false,
+          winner: false,
+          penaltiesSep: {
+            mubobi: 0,
+            jogai: 0,
+            contactBehavior: 0
+          },
+          penaltiesAcc: 0
+        }
+      },
+      savedResults: [],
+      emailConfig: {
+        to: '',
+        subject: 'Resultados Oficiais - CBKEDSCORE'
+      }
+    };
+
+    let state = loadStateFromStorage();
+    let currentViewMode = isDedicatedTVTab ? 'tv' : 'admin';
+    let timerInterval = null;
+
+    function loadStateFromStorage() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          savedResults: Array.isArray(parsed.savedResults) ? parsed.savedResults : [],
+          emailConfig: {
+            ...defaultState.emailConfig,
+            ...(parsed.emailConfig || {})
+          },
+          fighters: {
+            shiro: {
+              ...structuredClone(defaultState.fighters.shiro),
+              ...(parsed.fighters?.shiro || {}),
+              penaltiesSep: {
+                ...defaultState.fighters.shiro.penaltiesSep,
+                ...(parsed.fighters?.shiro?.penaltiesSep || {})
+              }
+            },
+            opponent: {
+              ...structuredClone(defaultState.fighters.opponent),
+              ...(parsed.fighters?.opponent || {}),
+              penaltiesSep: {
+                ...defaultState.fighters.opponent.penaltiesSep,
+                ...(parsed.fighters?.opponent?.penaltiesSep || {})
+              }
+            }
+          }
+        };
+      } catch (e) {
+        console.error('Erro ao ler estado:', e);
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveAndBroadcast(skipRender = false) {
+      try {
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+        if (syncChannel) {
+          syncChannel.postMessage({ type: 'STATE_UPDATE', state });
+        }
+        if (tvPopupRef && !tvPopupRef.closed) {
+          try {
+            tvPopupRef.postMessage({ type: 'STATE_UPDATE', state }, '*');
+          } catch (e) {}
+        }
+      } catch (e) {
+        if (e.name === 'QuotaExceededError') {
+          showToast('Aviso: Arquivo muito grande para cache local. Tente uma logo mais leve.', 'error');
+        }
+      }
+      if (!skipRender) {
+        renderAll();
+      }
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'STATE_UPDATE') {
+          state = event.data.state;
+          renderAll();
+        }
+      };
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) {
+        try {
+          state = JSON.parse(event.newValue);
+          renderAll();
+        } catch (e) {}
+      }
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'STATE_UPDATE' && event.data.state) {
+        state = event.data.state;
+        renderAll();
+      }
+    });
+
+    let lastSyncedRaw = null;
+    setInterval(() => {
+      try {
+        const currentKey = getRoomStorageKey();
+        const raw = safeStorageGet(currentKey);
+        if (raw && raw !== lastSyncedRaw) {
+          lastSyncedRaw = raw;
+          state = JSON.parse(raw);
+          renderAll();
+        }
+      } catch (e) {}
+    }, 200);
+
+    // =========================================================================
+    // SALVAMENTO, VISUALIZAÇÃO E ENVIO DE RESULTADOS POR E-MAIL
+    // =========================================================================
+    function formatPenaltiesSummary(fighter) {
+      if (state.penaltyMode === 'accumulated') {
+        return `Acumuladas: ${fighter.penaltiesAcc || 0}/${state.accumulatedMax}`;
+      }
+      const p = fighter.penaltiesSep || {};
+      const parts = [];
+      if (p.mubobi) parts.push(`Mubobi:${SEP_LEVEL_LABELS[p.mubobi - 1] || p.mubobi}`);
+      if (p.jogai) parts.push(`Jogai:${SEP_LEVEL_LABELS[p.jogai - 1] || p.jogai}`);
+      if (p.contactBehavior) parts.push(`Contato/Comp:${SEP_LEVEL_LABELS[p.contactBehavior - 1] || p.contactBehavior}`);
+      return parts.length > 0 ? parts.join(', ') : 'Sem penalidades';
+    }
+
+    function determineWinnerText(shiro, opponent, oppLabel) {
+      if (shiro.winner) return `${shiro.name || 'SHIRO'} (SHIRO)`;
+      if (opponent.winner) return `${opponent.name || oppLabel} (${oppLabel})`;
+      if (shiro.score > opponent.score) return `${shiro.name || 'SHIRO'} (SHIRO)`;
+      if (opponent.score > shiro.score) return `${opponent.name || oppLabel} (${oppLabel})`;
+      if (shiro.senshu && !opponent.senshu) return `${shiro.name || 'SHIRO'} (Senshu)`;
+      if (opponent.senshu && !shiro.senshu) return `${opponent.name || oppLabel} (Senshu)`;
+      return 'Empate / Não definido';
+    }
+
+    function saveCurrentFightResult(autoDownloadPdf = true) {
+      if (!canOperateScoreboard()) return;
+      const oppLabel = state.opponentColor === 'ao' ? 'AO' : 'AKA';
+      const shiro = state.fighters.shiro;
+      const opponent = state.fighters.opponent;
+      const now = new Date();
+
+      const record = {
+        id: 'res_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        savedAt: now.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+        orgName: state.orgName || 'CBKED',
+        category: state.category || 'Categoria Geral',
+        opponentColor: oppLabel,
+        shiro: {
+          name: shiro.name || 'ATLETA SHIRO',
+          score: shiro.score || 0,
+          senshu: Boolean(shiro.senshu),
+          penalties: formatPenaltiesSummary(shiro)
+        },
+        opponent: {
+          name: opponent.name || `ATLETA ${oppLabel}`,
+          score: opponent.score || 0,
+          senshu: Boolean(opponent.senshu),
+          penalties: formatPenaltiesSummary(opponent)
+        },
+        winnerText: determineWinnerText(shiro, opponent, oppLabel)
+      };
+
+      if (!Array.isArray(state.savedResults)) {
+        state.savedResults = [];
+      }
+      state.savedResults.unshift(record);
+      saveAndBroadcast();
+      if (autoDownloadPdf) {
+        exportResultsPdf();
+        showToast(`📕 Resultado salvo e relatório PDF baixado!`, 'success');
+      } else {
+        showToast(`💾 Resultado salvo: ${record.category}!`, 'success');
+      }
+    }
+
+    function deleteSavedResult(id) {
+      state.savedResults = (state.savedResults || []).filter(item => item.id !== id);
+      saveAndBroadcast();
+      showToast('Resultado removido da lista.', 'info');
+    }
+
+    function clearSavedResults() {
+      if (!canChangeSettings()) { showToast('Apenas o Administrador pode alterar configurações.', 'warning'); return; }
+      if (!state.savedResults || state.savedResults.length === 0) {
+        showToast('Não há resultados salvos para limpar.', 'info');
+        return;
+      }
+      openConfirmModal(
+        'Limpar Todos os Resultados?',
+        'Deseja apagar todos os resultados salvos das categorias?',
+        () => {
+          state.savedResults = [];
+          saveAndBroadcast();
+          showToast('Todos os resultados salvos foram removidos.', 'success');
+        }
+      );
+    }
+
+    function buildSingleResultText(item, index) {
+      return [
+        `#${index} • [${item.savedAt}] Categoria: ${item.category}`,
+        `  SHIRO: ${item.shiro.name} — ${item.shiro.score} pts${item.shiro.senshu ? ' [SENSHU]' : ''} (${item.shiro.penalties})`,
+        `  ${item.opponentColor}: ${item.opponent.name} — ${item.opponent.score} pts${item.opponent.senshu ? ' [SENSHU]' : ''} (${item.opponent.penalties})`,
+        `  Vencedor: ${item.winnerText}`
+      ].join('\n');
+    }
+
+    function buildAllResultsText(singleItemId = null) {
+      const list = state.savedResults || [];
+      const targetList = singleItemId ? list.filter(i => i.id === singleItemId) : list;
+      const header = [
+        '========================================',
+        'CBKEDSCORE - RELATÓRIO OFICIAL DE RESULTADOS',
+        `Organização: ${state.orgName || 'CBKED'}`,
+        `Gerado em: ${new Date().toLocaleString('pt-BR')}`,
+        '========================================',
+        ''
+      ].join('\n');
+
+      if (targetList.length === 0) {
+        return header + 'Nenhum resultado salvo até o momento.';
+      }
+
+      const totalCount = list.length;
+      const body = targetList.map((item, idx) => {
+        const displayNum = singleItemId ? 1 : (totalCount - idx);
+        return buildSingleResultText(item, displayNum);
+      }).join('\n----------------------------------------\n');
+
+      return header + body;
+    }
+
+    function updateEmailPref(field, val) {
+      if (!state.emailConfig) state.emailConfig = { to: '', subject: 'Resultados Oficiais - CBKEDSCORE' };
+      state.emailConfig[field] = val;
+      try {
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function sendResultsByEmail(singleItemId = null) {
+      const to = (document.getElementById('email-to-input')?.value || state.emailConfig?.to || '').trim();
+      const subject = (document.getElementById('email-subject-input')?.value || state.emailConfig?.subject || 'Resultados Oficiais - CBKEDSCORE').trim();
+      const bodyText = buildAllResultsText(singleItemId);
+
+      const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      window.location.href = mailtoUrl;
+      showToast('📤 Abrindo aplicativo de e-mail com o relatório...', 'success');
+    }
+
+    function copyResultsSummary(singleItemId = null) {
+      const text = buildAllResultsText(singleItemId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('📋 Resumo copiado para a área de transferência!', 'success');
+        }).catch(() => {
+          fallbackCopyText(text);
+        });
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 Resumo copiado!', 'success');
+    }
+
+    function pdfEscapeText(str) {
+      const clean = String(str || '')
+        .replace(/⭐/g, '[SENSHU]')
+        .replace(/🏆/g, '')
+        .replace(/•/g, '-')
+        .replace(/—/g, '-')
+        .replace(/–/g, '-');
+      let out = '';
+      for (let i = 0; i < clean.length; i++) {
+        const code = clean.charCodeAt(i);
+        if (code === 40 || code === 41 || code === 92) {
+          out += '\\' + clean[i];
+        } else if (code >= 32 && code <= 126) {
+          out += clean[i];
+        } else if (code >= 160 && code <= 255) {
+          out += '\\' + code.toString(8).padStart(3, '0');
+        } else {
+          out += '?';
+        }
+      }
+      return out;
+    }
+
+    function wrapPdfLine(text, maxChars) {
+      const words = String(text || '').split(' ');
+      const lines = [];
+      let current = '';
+      for (const w of words) {
+        if (!current) {
+          current = w;
+        } else if ((current + ' ' + w).length <= maxChars) {
+          current += ' ' + w;
+        } else {
+          lines.push(current);
+          current = w;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.length ? lines : [''];
+    }
+
+    function generatePdfBlobFromResults() {
+      const list = state.savedResults || [];
+      const orgName = state.orgName || 'CBKED';
+      const generatedAt = new Date().toLocaleString('pt-BR');
+
+      const pagesOps = [];
+      let ops = [];
+
+      const drawHeader = (pageNum) => {
+        ops.push('0.043 0.478 0.243 rg');
+        ops.push('36 756 523 54 re f');
+        ops.push('0.980 0.800 0.082 rg');
+        ops.push('36 752 523 4 re f');
+
+        ops.push('1 1 1 rg');
+        ops.push('BT /F2 17 Tf 48 786 Td (' + pdfEscapeText('CBKEDSCORE - RELATÓRIO OFICIAL DE RESULTADOS') + ') Tj ET');
+        ops.push('0.92 0.96 0.93 rg');
+        ops.push('BT /F1 9.5 Tf 48 768 Td (' + pdfEscapeText(`Organização: ${orgName}  |  Gerado em: ${generatedAt}  |  Pág. ${pageNum}`) + ') Tj ET');
+      };
+
+      let pageNum = 1;
+      drawHeader(pageNum);
+      let y = 732;
+
+      if (list.length === 0) {
+        ops.push('0.2 0.2 0.2 rg');
+        ops.push('BT /F1 11 Tf 48 ' + y + ' Td (' + pdfEscapeText('Nenhum resultado salvo até o momento.') + ') Tj ET');
+      } else {
+        const totalCount = list.length;
+        list.forEach((item, idx) => {
+          const num = totalCount - idx;
+          const catLines = wrapPdfLine(`#${num} | [${item.savedAt}] Categoria: ${item.category}`, 78);
+          const shiroLines = wrapPdfLine(
+            `SHIRO: ${item.shiro.name} - ${item.shiro.score} pts${item.shiro.senshu ? ' [SENSHU]' : ''} (${item.shiro.penalties})`,
+            82
+          );
+          const oppLines = wrapPdfLine(
+            `${item.opponentColor}: ${item.opponent.name} - ${item.opponent.score} pts${item.opponent.senshu ? ' [SENSHU]' : ''} (${item.opponent.penalties})`,
+            82
+          );
+          const winLines = wrapPdfLine(`Vencedor: ${item.winnerText}`, 82);
+
+          const cardHeight = 16 + (catLines.length * 14) + (shiroLines.length * 13) + (oppLines.length * 13) + (winLines.length * 14) + 12;
+
+          if (y - cardHeight < 48) {
+            pagesOps.push(ops.join('\n'));
+            ops = [];
+            pageNum++;
+            drawHeader(pageNum);
+            y = 732;
+          }
+
+          ops.push('0.965 0.972 0.980 rg');
+          ops.push(`36 ${y - cardHeight + 10} 523 ${cardHeight} re f`);
+          ops.push('0.043 0.478 0.243 rg');
+          ops.push(`36 ${y - cardHeight + 10} 4 ${cardHeight} re f`);
+          ops.push('0.82 0.85 0.89 RG 0.6 w');
+          ops.push(`36 ${y - cardHeight + 10} 523 ${cardHeight} re S`);
+
+          let curY = y - 6;
+
+          ops.push('0.07 0.11 0.18 rg');
+          catLines.forEach(line => {
+            ops.push(`BT /F2 10.5 Tf 48 ${curY} Td (${pdfEscapeText(line)}) Tj ET`);
+            curY -= 14;
+          });
+
+          ops.push('0.15 0.18 0.24 rg');
+          shiroLines.forEach(line => {
+            ops.push(`BT /F1 9.5 Tf 54 ${curY} Td (${pdfEscapeText(line)}) Tj ET`);
+            curY -= 13;
+          });
+
+          if (item.opponentColor === 'AO') {
+            ops.push('0.08 0.32 0.65 rg');
+          } else {
+            ops.push('0.72 0.11 0.11 rg');
+          }
+          oppLines.forEach(line => {
+            ops.push(`BT /F1 9.5 Tf 54 ${curY} Td (${pdfEscapeText(line)}) Tj ET`);
+            curY -= 13;
+          });
+
+          ops.push('0.043 0.478 0.243 rg');
+          winLines.forEach(line => {
+            ops.push(`BT /F2 10 Tf 54 ${curY} Td (${pdfEscapeText(line)}) Tj ET`);
+            curY -= 14;
+          });
+
+          y -= (cardHeight + 10);
+        });
+      }
+
+      ops.push('0.45 0.50 0.56 rg');
+      ops.push('BT /F1 8 Tf 36 28 Td (' + pdfEscapeText('Documento gerado eletronicamente pelo sistema CBKEDSCORE.') + ') Tj ET');
+      pagesOps.push(ops.join('\n'));
+
+      const objects = [];
+      const addObj = (content) => {
+        objects.push(content);
+        return objects.length;
+      };
+
+      const catalogId = addObj('');
+      const pagesId = addObj('');
+      const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+      const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+
+      const pageIds = [];
+      pagesOps.forEach((streamStr) => {
+        const contentId = addObj(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream`);
+        const pageId = addObj(
+          `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`
+        );
+        pageIds.push(pageId);
+      });
+
+      objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+      objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objects.forEach((objContent, idx) => {
+        offsets.push(pdf.length);
+        pdf += `${idx + 1} 0 obj\n${objContent}\nendobj\n`;
+      });
+
+      const xrefOffset = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += '0000000000 65535 f \n';
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) {
+        bytes[i] = pdf.charCodeAt(i) & 0xff;
+      }
+      return new Blob([bytes], { type: 'application/pdf' });
+    }
+
+    function exportResultsPdf() {
+      const blob = generatePdfBlobFromResults();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CBKEDSCORE_Resultados_${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast('📕 Relatório em PDF baixado!', 'success');
+    }
+
+    function openResultsModal() {
+      const modal = document.getElementById('results-modal');
+      if (!modal) return;
+      const toInput = document.getElementById('email-to-input');
+      const subjInput = document.getElementById('email-subject-input');
+      if (toInput && state.emailConfig?.to) toInput.value = state.emailConfig.to;
+      if (subjInput && state.emailConfig?.subject) subjInput.value = state.emailConfig.subject;
+      renderResultsModalList();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResultsModal() {
+      const modal = document.getElementById('results-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderResultsModalList() {
+      const list = state.savedResults || [];
+      const badge = document.getElementById('results-count-badge');
+      const totalLabel = document.getElementById('results-total-label');
+      const container = document.getElementById('saved-results-list');
+
+      if (badge) badge.textContent = String(list.length);
+      if (totalLabel) totalLabel.textContent = `${list.length} resultado(s) salvo(s)`;
+
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl bg-slate-950/60 border border-dashed border-slate-800 text-slate-400 text-sm">
+            Nenhum resultado salvo ainda. Clique em <strong class="text-emerald-400">"💾 Salvar Resultado"</strong> ao encerrar uma luta ou categoria.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => {
+        const num = list.length - idx;
+        const oppBadgeColor = item.opponentColor === 'AO' ? 'bg-[#1565C0] text-white' : 'bg-[#D32F2F] text-white';
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-black">#${num}</span>
+                <span class="text-xs sm:text-sm font-black text-white">${escapeHtml(item.category)}</span>
+                <span class="text-[11px] text-slate-400">• ${escapeHtml(item.savedAt)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="sendResultsByEmail('${item.id}')" title="Enviar este resultado por e-mail"
+                  class="px-2.5 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white text-xs font-bold">
+                  ✉️ E-mail
+                </button>
+                <button onclick="copyResultsSummary('${item.id}')" title="Copiar este resultado"
+                  class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+                  📋
+                </button>
+                <button onclick="deleteSavedResult('${item.id}')" title="Excluir resultado"
+                  class="px-2.5 py-1 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 text-xs font-bold">
+                  🗑️
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-white text-slate-950 flex items-center justify-between">
+                <div class="min-w-0 pr-2">
+                  <span class="inline-block px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-black mb-1">SHIRO</span>
+                  <div class="font-black text-sm truncate">${escapeHtml(item.shiro.name)}${item.shiro.senshu ? ' ⭐' : ''}</div>
+                  <div class="text-[11px] text-slate-600 truncate">${escapeHtml(item.shiro.penalties)}</div>
+                </div>
+                <span class="font-score text-3xl font-bold shrink-0">${item.shiro.score}</span>
+              </div>
+
+              <div class="p-2.5 rounded-xl ${oppBadgeColor} flex items-center justify-between">
+                <div class="min-w-0 pr-2">
+                  <span class="inline-block px-2 py-0.5 rounded bg-black/35 text-white text-[10px] font-black mb-1">${escapeHtml(item.opponentColor)}</span>
+                  <div class="font-black text-sm truncate">${escapeHtml(item.opponent.name)}${item.opponent.senshu ? ' ⭐' : ''}</div>
+                  <div class="text-[11px] text-white/85 truncate">${escapeHtml(item.opponent.penalties)}</div>
+                </div>
+                <span class="font-score text-3xl font-bold shrink-0">${item.opponent.score}</span>
+              </div>
+            </div>
+
+            <div class="text-xs font-extrabold text-emerald-400 flex items-center justify-between pt-0.5">
+              <span>🏆 Vencedor: ${escapeHtml(item.winnerText)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // EFEITOS SONOROS SINTETIZADOS (WEB AUDIO API - SEM ARQUIVOS EXTERNOS)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playBuzzerSound(type = 'horn') {
+      if (isDedicatedTVTab) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        if (type === 'atoshi') {
+          [0, 0.22].forEach((offset) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(880, now + offset);
+            gain.gain.setValueAtTime(0.18, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.17);
+          });
+        } else if (type === 'horn') {
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc1.type = 'sawtooth';
+          osc2.type = 'square';
+          osc1.frequency.setValueAtTime(320, now);
+          osc2.frequency.setValueAtTime(326, now);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 1.2);
+          osc2.stop(now + 1.2);
+        } else if (type === 'point') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch (err) {
+        console.warn('Áudio não pôde ser reproduzido:', err);
+      }
+    }
+
+    // =========================================================================
+    // CONTROLE DO CRONÔMETRO
+    // =========================================================================
+    function formatSeconds(totalSec) {
+      const clamped = Math.max(0, Math.ceil(totalSec));
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.timerRunning) return;
+
+        const now = Date.now();
+        const remainingMs = state.timerEndTimestamp - now;
+        const remainingSec = Math.max(0, remainingMs / 1000);
+
+        state.timerRemaining = remainingSec;
+
+        if (remainingSec <= 15 && remainingSec > 14.2 && !state.lastBuzzed15 && state.timerDuration > 15) {
+          state.lastBuzzed15 = true;
+          playBuzzerSound('atoshi');
+          showToast('⏱️ Atoshi Baraku! (15 segundos finais)', 'warning');
+        }
+
+        if (remainingSec <= 0) {
+          state.timerRemaining = 0;
+          state.timerRunning = false;
+          state.timerEndTimestamp = null;
+          if (!state.lastBuzzedZero) {
+            state.lastBuzzedZero = true;
+            playBuzzerSound('horn');
+            showToast('🔔 Tempo de luta encerrado!', 'info');
+          }
+          saveAndBroadcast();
+        } else {
+          updateTimerDisplaysOnly();
+        }
+      }, 100);
+    }
+
+    function toggleTimer() {
+      if (!canOperateScoreboard()) return;
+      getAudioContext();
+      if (state.timerRunning) {
+        const now = Date.now();
+        state.timerRemaining = Math.max(0, (state.timerEndTimestamp - now) / 1000);
+        state.timerRunning = false;
+        state.timerEndTimestamp = null;
+      } else {
+        if (state.timerRemaining <= 0) {
+          state.timerRemaining = state.timerDuration;
+          state.lastBuzzed15 = false;
+          state.lastBuzzedZero = false;
+        }
+        state.timerRunning = true;
+        state.timerEndTimestamp = Date.now() + state.timerRemaining * 1000;
+      }
+      saveAndBroadcast();
+    }
+
+    function resetTimer() {
+      if (!canOperateScoreboard()) return;
+      state.timerRunning = false;
+      state.timerEndTimestamp = null;
+      state.timerRemaining = state.timerDuration;
+      state.lastBuzzed15 = false;
+      state.lastBuzzedZero = false;
+
+      ['shiro', 'opponent'].forEach(k => {
+        state.fighters[k].score = 0;
+        state.fighters[k].senshu = false;
+        state.fighters[k].winner = false;
+        state.fighters[k].penaltiesAcc = 0;
+        state.fighters[k].penaltiesSep = { mubobi: 0, jogai: 0, contactBehavior: 0 };
+      });
+
+      saveAndBroadcast();
+      showToast('↺ Tempo e placar zerados!', 'info');
+    }
+
+    function setTimerPreset(seconds) {
+      if (!canOperateScoreboard()) return;
+      state.timerRunning = false;
+      state.timerEndTimestamp = null;
+      state.timerDuration = seconds;
+      state.timerRemaining = seconds;
+      state.lastBuzzed15 = false;
+      state.lastBuzzedZero = false;
+
+      const minInput = document.getElementById('manual-min');
+      const secInput = document.getElementById('manual-sec');
+      if (minInput) minInput.value = Math.floor(seconds / 60);
+      if (secInput) secInput.value = String(seconds % 60).padStart(2, '0');
+
+      saveAndBroadcast();
+      showToast(`Tempo definido para ${formatSeconds(seconds)}`, 'success');
+    }
+
+    function applyManualTimer() {
+      if (!canOperateScoreboard()) return;
+      const mins = parseInt(document.getElementById('manual-min').value, 10) || 0;
+      const secs = parseInt(document.getElementById('manual-sec').value, 10) || 0;
+      const total = Math.max(1, Math.min(3599, mins * 60 + secs));
+      setTimerPreset(total);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        if (currentViewMode === 'admin') {
+          toggleTimer();
+        }
+      }
+    });
+
+    // =========================================================================
+    // PONTUAÇÃO, SENSHU, PENALIDADES E REGRAS DE COMBATE
+    // =========================================================================
+    function addScore(fighterKey, delta) {
+      if (!canOperateScoreboard()) return;
+      const fighter = state.fighters[fighterKey];
+      const otherKey = fighterKey === 'shiro' ? 'opponent' : 'shiro';
+      const otherFighter = state.fighters[otherKey];
+
+      const prevScore = fighter.score;
+      fighter.score = Math.max(0, fighter.score + delta);
+
+      if (delta > 0 && prevScore === 0 && otherFighter.score === 0 && !fighter.senshu && !otherFighter.senshu) {
+        fighter.senshu = true;
+      }
+
+      if (delta > 0) {
+        playBuzzerSound('point');
+      }
+
+      if (state.auto8PtRule && (fighter.score - otherFighter.score) >= 8) {
+        fighter.winner = true;
+        otherFighter.winner = false;
+        if (state.timerRunning) {
+          state.timerRunning = false;
+          state.timerEndTimestamp = null;
+        }
+        playBuzzerSound('horn');
+        showToast(`🏆 Vitória por diferença de 8 pontos: ${fighter.name}!`, 'success');
+      } else if (fighter.winner && (fighter.score - otherFighter.score) < 8) {
+        fighter.winner = false;
+      }
+
+      saveAndBroadcast();
+    }
+
+    function toggleSenshu(fighterKey) {
+      if (!canOperateScoreboard()) return;
+      const otherKey = fighterKey === 'shiro' ? 'opponent' : 'shiro';
+      const newVal = !state.fighters[fighterKey].senshu;
+      state.fighters[fighterKey].senshu = newVal;
+      if (newVal) {
+        state.fighters[otherKey].senshu = false;
+      }
+      saveAndBroadcast();
+    }
+
+    function toggleWinner(fighterKey) {
+      if (!canOperateScoreboard()) return;
+      const otherKey = fighterKey === 'shiro' ? 'opponent' : 'shiro';
+      const newVal = !state.fighters[fighterKey].winner;
+      state.fighters[fighterKey].winner = newVal;
+      if (newVal) {
+        state.fighters[otherKey].winner = false;
+        if (state.timerRunning) {
+          state.timerRunning = false;
+          state.timerEndTimestamp = null;
+        }
+        playBuzzerSound('horn');
+      }
+      saveAndBroadcast();
+    }
+
+    function setSeparatedPenalty(fighterKey, category, level) {
+      if (!canOperateScoreboard()) return;
+      const current = state.fighters[fighterKey].penaltiesSep[category];
+      const nextVal = (current === level) ? level - 1 : level;
+      state.fighters[fighterKey].penaltiesSep[category] = Math.max(0, Math.min(5, nextVal));
+
+      checkHansokuDisqualification(fighterKey);
+      saveAndBroadcast();
+    }
+
+    function setAccumulatedPenalty(fighterKey, level) {
+      if (!canOperateScoreboard()) return;
+      const current = state.fighters[fighterKey].penaltiesAcc;
+      const nextVal = (current === level) ? level - 1 : level;
+      state.fighters[fighterKey].penaltiesAcc = Math.max(0, Math.min(state.accumulatedMax, nextVal));
+
+      checkHansokuDisqualification(fighterKey);
+      saveAndBroadcast();
+    }
+
+    function checkHansokuDisqualification(fighterKey) {
+      const fighter = state.fighters[fighterKey];
+      const otherKey = fighterKey === 'shiro' ? 'opponent' : 'shiro';
+      let isHansoku = false;
+
+      if (state.penaltyMode === 'accumulated') {
+        isHansoku = fighter.penaltiesAcc >= state.accumulatedMax;
+      } else {
+        const s = fighter.penaltiesSep;
+        isHansoku = (s.mubobi >= 5 || s.jogai >= 5 || s.contactBehavior >= 5);
+      }
+
+      if (isHansoku) {
+        state.fighters[otherKey].winner = true;
+        fighter.winner = false;
+        if (state.timerRunning) {
+          state.timerRunning = false;
+          state.timerEndTimestamp = null;
+        }
+        playBuzzerSound('horn');
+        showToast(`⚠️ HANSOKU! ${fighter.name} desclassificado. Vitória para ${state.fighters[otherKey].name}!`, 'error');
+      }
+    }
+
+    function setOpponentColor(color) {
+      if (!canChangeSettings()) { showToast('Apenas o Administrador pode alterar configurações.', 'warning'); return; }
+      state.opponentColor = color;
+      if (state.fighters.opponent.name === 'ATLETA AKA' || state.fighters.opponent.name === 'ATLETA AO') {
+        state.fighters.opponent.name = color === 'aka' ? 'ATLETA AKA' : 'ATLETA AO';
+      }
+      saveAndBroadcast();
+    }
+
+    function swapSides() {
+      if (!canChangeSettings()) { showToast('Apenas o Administrador pode alterar configurações.', 'warning'); return; }
+      state.swappedSides = !state.swappedSides;
+      saveAndBroadcast();
+    }
+
+    function setPenaltyConfig(mode, maxCount) {
+      if (!canChangeSettings()) { showToast('Apenas o Administrador pode alterar configurações.', 'warning'); return; }
+      state.penaltyMode = mode;
+      state.accumulatedMax = maxCount;
+      ['shiro', 'opponent'].forEach(k => {
+        if (state.fighters[k].penaltiesAcc > maxCount) {
+          state.fighters[k].penaltiesAcc = maxCount;
+        }
+      });
+      saveAndBroadcast();
+    }
+
+    function updateField(field, value) {
+      if (!canChangeSettings()) {
+        showToast('Apenas o Administrador pode alterar configurações.', 'warning');
+        updateHeaderAndStaticElements();
+        return;
+      }
+      state[field] = value;
+      saveAndBroadcast(true);
+      updateHeaderAndStaticElements();
+    }
+
+    function updateFighterField(fighterKey, field, value) {
+      if (!canOperateScoreboard()) return;
+      state.fighters[fighterKey][field] = value;
+      saveAndBroadcast(true);
+    }
+
+    function confirmNewFight() {
+      if (!canOperateScoreboard()) return;
+      openConfirmModal(
+        'Iniciar Nova Luta?',
+        'Isso irá zerar os pontos, Senshu, penalidades e reiniciar o cronômetro. A logo e os nomes dos atletas serão mantidos.',
+        () => {
+          state.timerRunning = false;
+          state.timerEndTimestamp = null;
+          state.timerRemaining = state.timerDuration;
+          state.lastBuzzed15 = false;
+          state.lastBuzzedZero = false;
+
+          ['shiro', 'opponent'].forEach(k => {
+            state.fighters[k].score = 0;
+            state.fighters[k].senshu = false;
+            state.fighters[k].winner = false;
+            state.fighters[k].penaltiesAcc = 0;
+            state.fighters[k].penaltiesSep = { mubobi: 0, jogai: 0, contactBehavior: 0 };
+          });
+
+          saveAndBroadcast();
+          showToast('🔄 Placar zerado para a nova luta!', 'success');
+        }
+      );
+    }
+
+    // =========================================================================
+    // UPLOAD DA LOGO DA ORGANIZAÇÃO (BASE64)
+    // =========================================================================
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxDim = 400;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          state.logoDataUrl = canvas.toDataURL('image/png');
+          saveAndBroadcast();
+          showToast('🖼️ Logo da organização atualizada!', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      state.logoDataUrl = '';
+      document.getElementById('logo-file-input').value = '';
+      saveAndBroadcast();
+      showToast('Logo removida.', 'info');
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE MODOS (ADMIN / TV / NOVA ABA / FULLSCREEN)
+    // =========================================================================
+    function setViewMode(mode) {
+      if (!canOperateScoreboard() && !isDedicatedTVTab) {
+        mode = 'tv';
+      }
+      currentViewMode = mode;
+      const adminView = document.getElementById('admin-view');
+      const tvView = document.getElementById('tv-view');
+      const topNav = document.getElementById('top-nav-bar');
+      const btnAdmin = document.getElementById('btn-mode-admin');
+      const btnTv = document.getElementById('btn-mode-tv');
+
+      if (mode === 'tv') {
+        adminView.classList.add('hidden');
+        tvView.classList.remove('hidden');
+        tvView.classList.add('flex');
+        if (isDedicatedTVTab) {
+          topNav.classList.add('hidden');
+        }
+        btnTv.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow';
+        btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+      } else {
+        tvView.classList.add('hidden');
+        tvView.classList.remove('flex');
+        adminView.classList.remove('hidden');
+        topNav.classList.remove('hidden');
+        btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow';
+        btnTv.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+      }
+      renderAll();
+    }
+
+    let tvPopupRef = null;
+
+    function openTVWindow() {
+      try {
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      const docClone = document.documentElement.cloneNode(true);
+      const cloneBody = docClone.querySelector('body');
+      if (cloneBody) {
+        cloneBody.setAttribute('data-tv-tab', '1');
+        cloneBody.setAttribute('data-room-id', getActiveRoomId());
+      }
+      const serializedHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+      let win = null;
+
+      try {
+        const blob = new Blob([serializedHtml], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        win = window.open(blobUrl, 'KarateScoreTV');
+        if (win) {
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        }
+      } catch (err) {
+        win = null;
+      }
+
+      if (!win) {
+        try {
+          win = window.open('', 'KarateScoreTV');
+          if (win && win.document) {
+            win.document.open();
+            win.document.write(serializedHtml);
+            win.document.close();
+          }
+        } catch (err2) {
+          win = null;
+        }
+      }
+
+      if (win) {
+        tvPopupRef = win;
+        try {
+          win.postMessage({ type: 'STATE_UPDATE', state }, '*');
+        } catch (e) {}
+        showToast('📺 Tela de TV aberta em nova aba sincronizada!', 'success');
+      } else {
+        setViewMode('tv');
+        showToast('📺 Pop-up bloqueado pelo navegador. Exibindo Tela TV nesta janela!', 'warning');
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('Seu navegador bloqueou a tela cheia automática.', 'warning');
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DINÂMICA DOS CARDS (ADMIN E TV)
+    // =========================================================================
+    function getSideConfig(fighterKey) {
+      const isShiro = fighterKey === 'shiro';
+      if (isShiro) {
+        return {
+          key: 'shiro',
+          label: 'SHIRO',
+          bgClass: 'bg-white text-slate-950',
+          borderClass: 'border-slate-300',
+          subTextClass: 'text-slate-600',
+          badgeClass: 'bg-slate-900 text-white',
+          inputClass: 'bg-slate-100 border-slate-300 text-slate-950 focus:border-slate-900',
+          btnSecondaryClass: 'bg-slate-200 hover:bg-slate-300 text-slate-900',
+          isLight: true
+        };
+      }
+      const isAka = state.opponentColor === 'aka';
+      return isAka ? {
+        key: 'opponent',
+        label: 'AKA',
+        bgClass: 'bg-[#D32F2F] text-white',
+        borderClass: 'border-red-400/40',
+        subTextClass: 'text-red-100',
+        badgeClass: 'bg-red-950/70 text-white border border-red-300/30',
+        inputClass: 'bg-red-950/50 border-red-300/30 text-white placeholder-red-200 focus:border-white',
+        btnSecondaryClass: 'bg-red-950/50 hover:bg-red-950/80 text-white border border-red-300/20',
+        isLight: false
+      } : {
+        key: 'opponent',
+        label: 'AO',
+        bgClass: 'bg-[#1565C0] text-white',
+        borderClass: 'border-blue-400/40',
+        subTextClass: 'text-blue-100',
+        badgeClass: 'bg-blue-950/70 text-white border border-blue-300/30',
+        inputClass: 'bg-blue-950/50 border-blue-300/30 text-white placeholder-blue-200 focus:border-white',
+        btnSecondaryClass: 'bg-blue-950/50 hover:bg-blue-950/80 text-white border border-blue-300/20',
+        isLight: false
+      };
+    }
+
+    const SEP_LEVEL_LABELS = ['C1', 'C2', 'C3', 'HC', 'H'];
+
+    function getAccLevelLabels(maxCount) {
+      return maxCount === 3 ? ['C1', 'C2', 'H'] : ['C1', 'C2', 'C3', 'HC', 'H'];
+    }
+
+    function buildAdminFighterCard(fighterKey) {
+      const cfg = getSideConfig(fighterKey);
+      const fighter = state.fighters[fighterKey];
+
+      let penaltiesHtml = '';
+      if (state.penaltyMode === 'separated') {
+        const groups = [
+          { id: 'mubobi', title: 'Mubobi' },
+          { id: 'jogai', title: 'Jogai' },
+          { id: 'contactBehavior', title: 'Contato & Comportamento' }
+        ];
+
+        penaltiesHtml = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black uppercase tracking-wider ${cfg.subTextClass}">Penalidades Separadas</span>
+              <span class="text-[10px] font-semibold ${cfg.subTextClass}">Clique para marcar/desmarcar</span>
+            </div>
+            ${groups.map(g => {
+              const currentLevel = fighter.penaltiesSep[g.id] || 0;
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-1.5 p-2 rounded-xl ${cfg.isLight ? 'bg-slate-100 border border-slate-200' : 'bg-black/25 border border-white/10'}">
+                  <span class="text-xs font-extrabold tracking-tight">${g.title}</span>
+                  <div class="flex items-center gap-1">
+                    ${SEP_LEVEL_LABELS.map((lbl, idx) => {
+                      const lvl = idx + 1;
+                      const active = currentLevel >= lvl;
+                      let btnStyle = cfg.isLight
+                        ? 'bg-white border-slate-300 text-slate-500 hover:bg-slate-200'
+                        : 'bg-black/30 border-white/20 text-white/60 hover:bg-black/50';
+                      if (active) {
+                        if (lvl === 5) btnStyle = 'bg-red-600 border-red-400 text-white shadow scale-105';
+                        else if (lvl === 4) btnStyle = 'bg-orange-500 border-orange-300 text-slate-950 shadow';
+                        else btnStyle = 'bg-amber-400 border-amber-300 text-slate-950 shadow';
+                      }
+                      return `<button onclick="setSeparatedPenalty('${fighterKey}', '${g.id}', ${lvl})"
+                        class="w-8 h-8 rounded-lg border text-xs font-black transition-all ${btnStyle}">${lbl}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const labels = getAccLevelLabels(state.accumulatedMax);
+        const currentAcc = fighter.penaltiesAcc || 0;
+        penaltiesHtml = `
+          <div class="p-3 rounded-2xl ${cfg.isLight ? 'bg-slate-100 border border-slate-200' : 'bg-black/25 border border-white/10'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black uppercase tracking-wider">Penalidades Acumuladas (Máx ${state.accumulatedMax})</span>
+              <span class="text-xs font-bold ${currentAcc >= state.accumulatedMax ? 'text-red-500 font-black' : cfg.subTextClass}">
+                ${currentAcc} / ${state.accumulatedMax}
+              </span>
+            </div>
+            <div class="grid grid-cols-${labels.length} gap-2">
+              ${labels.map((lbl, idx) => {
+                const lvl = idx + 1;
+                const active = currentAcc >= lvl;
+                const isLast = lvl === state.accumulatedMax;
+                let btnStyle = cfg.isLight
+                  ? 'bg-white border-slate-300 text-slate-500 hover:bg-slate-200'
+                  : 'bg-black/30 border-white/20 text-white/60 hover:bg-black/50';
+                if (active) {
+                  btnStyle = isLast
+                    ? 'bg-red-600 border-red-300 text-white shadow-lg scale-[1.03]'
+                    : 'bg-amber-400 border-amber-200 text-slate-950 shadow';
+                }
+                return `<button onclick="setAccumulatedPenalty('${fighterKey}', ${lvl})"
+                  class="py-2.5 rounded-xl border text-sm font-black transition-all ${btnStyle}">${lbl}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="${cfg.bgClass} border-2 ${fighter.winner ? 'border-amber-400 ring-4 ring-amber-400/40' : cfg.borderClass} rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xl transition-all h-full">
+          
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black tracking-widest uppercase ${cfg.badgeClass}">
+                ${cfg.label}
+              </span>
+              ${fighter.winner ? '<span class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-xs font-black uppercase animate-alert">🏆 KACHI (VENCEDOR)</span>' : ''}
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleSenshu('${fighterKey}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wide border transition-all flex items-center gap-1
+                ${fighter.senshu
+                  ? 'bg-amber-400 border-amber-300 text-slate-950 shadow-md scale-105'
+                  : cfg.btnSecondaryClass}">
+                <span>⭐ SENSHU</span>
+              </button>
+
+              <button onclick="toggleWinner('${fighterKey}')" title="Declarar Vencedor (Kachi)"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-black uppercase border transition-all
+                ${fighter.winner
+                  ? 'bg-emerald-500 border-emerald-300 text-slate-950 shadow'
+                  : cfg.btnSecondaryClass}">
+                🏆
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <input type="text" value="${escapeHtml(fighter.name)}"
+              placeholder="Nome do Competidor (${cfg.label})"
+              oninput="updateFighterField('${fighterKey}', 'name', this.value)"
+              class="w-full rounded-xl px-3 py-2 text-lg sm:text-xl font-black uppercase tracking-tight border focus:outline-none ${cfg.inputClass}" />
+          </div>
+
+          <div class="grid grid-cols-12 gap-3 items-center my-1">
+            <div class="col-span-5 flex flex-col items-center justify-center rounded-2xl py-3 ${cfg.isLight ? 'bg-slate-100 border border-slate-200' : 'bg-black/25 border border-white/15'}">
+              <span class="font-score text-7xl sm:text-8xl font-bold leading-none select-none">
+                ${fighter.score}
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-widest mt-1 ${cfg.subTextClass}">PONTOS</span>
+            </div>
+
+            <div class="col-span-7 grid grid-cols-2 gap-2">
+              ${state.opponentColor === 'ao' ? `
+                <button onclick="addScore('${fighterKey}', 1)"
+                  class="py-3 px-2 rounded-2xl font-black text-sm sm:text-base shadow active:scale-95 transition flex flex-col items-center justify-center
+                  ${cfg.isLight ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white hover:bg-slate-100 text-slate-950'}">
+                  <span>+1</span>
+                  <span class="text-[10px] font-bold uppercase opacity-80">Yuko</span>
+                </button>
+
+                <button onclick="addScore('${fighterKey}', 2)"
+                  class="py-3 px-2 rounded-2xl font-black text-sm sm:text-base shadow active:scale-95 transition flex flex-col items-center justify-center
+                  ${cfg.isLight ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white hover:bg-slate-100 text-slate-950'}">
+                  <span>+2</span>
+                  <span class="text-[10px] font-bold uppercase opacity-80">Waza-ari</span>
+                </button>
+
+                <button onclick="addScore('${fighterKey}', 3)"
+                  class="py-3 px-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow active:scale-95 transition flex flex-col items-center justify-center">
+                  <span>+3</span>
+                  <span class="text-[10px] font-extrabold uppercase">Ippon</span>
+                </button>
+
+                <button onclick="addScore('${fighterKey}', -1)"
+                  class="py-3 px-2 rounded-2xl font-black text-sm sm:text-base active:scale-95 transition flex flex-col items-center justify-center ${cfg.btnSecondaryClass}">
+                  <span>-1</span>
+                  <span class="text-[10px] font-bold uppercase opacity-80">Corrigir</span>
+                </button>
+              ` : `
+                <button onclick="addScore('${fighterKey}', 1)"
+                  class="py-3 px-2 rounded-2xl font-black text-sm sm:text-base shadow active:scale-95 transition flex flex-col items-center justify-center
+                  ${cfg.isLight ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white hover:bg-slate-100 text-slate-950'}">
+                  <span>+1</span>
+                  <span class="text-[10px] font-bold uppercase opacity-80">Waza-ari</span>
+                </button>
+
+                <button onclick="addScore('${fighterKey}', 2)"
+                  class="py-3 px-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow active:scale-95 transition flex flex-col items-center justify-center">
+                  <span>+2</span>
+                  <span class="text-[10px] font-extrabold uppercase">Ippon</span>
+                </button>
+
+                <button onclick="addScore('${fighterKey}', -1)"
+                  class="col-span-2 py-3 px-2 rounded-2xl font-black text-sm sm:text-base active:scale-95 transition flex flex-col items-center justify-center ${cfg.btnSecondaryClass}">
+                  <span>-1</span>
+                  <span class="text-[10px] font-bold uppercase opacity-80">Corrigir</span>
+                </button>
+              `}
+            </div>
+          </div>
+
+          ${penaltiesHtml}
+        </div>
+      `;
+    }
+
+    function buildTVFighterSide(fighterKey) {
+      const cfg = getSideConfig(fighterKey);
+      const fighter = state.fighters[fighterKey];
+
+      let tvPenaltiesHtml = '';
+      if (state.penaltyMode === 'separated') {
+        const groups = [
+          { id: 'mubobi', title: 'MUBOBI' },
+          { id: 'jogai', title: 'JOGAI' },
+          { id: 'contactBehavior', title: 'CONTATO / COMP.' }
+        ];
+        tvPenaltiesHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 w-full">
+            ${groups.map(g => {
+              const lvl = fighter.penaltiesSep[g.id] || 0;
+              return `
+                <div class="rounded-2xl p-2 sm:p-3 ${cfg.isLight ? 'bg-slate-100 border-2 border-slate-300' : 'bg-black/30 border-2 border-white/15'} flex flex-col items-center">
+                  <span class="text-[11px] sm:text-xs font-black tracking-wider uppercase mb-1.5 ${cfg.subTextClass}">${g.title}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${SEP_LEVEL_LABELS.map((lbl, idx) => {
+                      const step = idx + 1;
+                      const active = lvl >= step;
+                      let pillStyle = cfg.isLight
+                        ? 'bg-slate-200 text-slate-400'
+                        : 'bg-white/10 text-white/30';
+                      if (active) {
+                        if (step === 5) pillStyle = 'bg-red-600 text-white ring-2 ring-white shadow-lg scale-110';
+                        else if (step === 4) pillStyle = 'bg-orange-500 text-slate-950 font-black shadow';
+                        else pillStyle = 'bg-amber-400 text-slate-950 font-black shadow';
+                      }
+                      return `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-xs font-black ${pillStyle}">${lbl}</span>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const labels = getAccLevelLabels(state.accumulatedMax);
+        const currentAcc = fighter.penaltiesAcc || 0;
+        tvPenaltiesHtml = `
+          <div class="rounded-2xl p-3 sm:p-4 w-full ${cfg.isLight ? 'bg-slate-100 border-2 border-slate-300' : 'bg-black/30 border-2 border-white/15'} flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm font-black uppercase tracking-widest ${cfg.subTextClass}">PENALIDADES</span>
+            <div class="flex items-center gap-2 sm:gap-3">
+              ${labels.map((lbl, idx) => {
+                const step = idx + 1;
+                const active = currentAcc >= step;
+                const isLast = step === state.accumulatedMax;
+                let pillStyle = cfg.isLight
+                  ? 'bg-slate-200 text-slate-400'
+                  : 'bg-white/10 text-white/30';
+                if (active) {
+                  pillStyle = isLast
+                    ? 'bg-red-600 text-white ring-2 ring-white shadow-xl scale-110'
+                    : 'bg-amber-400 text-slate-950 shadow-md';
+                }
+                return `<span class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-sm sm:text-base font-black ${pillStyle}">${lbl}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="${cfg.bgClass} h-full w-full p-4 sm:p-6 lg:p-8 flex flex-col justify-between relative border-b-4 md:border-b-0 md:border-r-2 border-slate-800/30">
+          
+          <div class="flex items-center justify-between gap-3">
+            <span class="px-4 py-1.5 rounded-2xl text-base sm:text-xl font-black tracking-widest uppercase ${cfg.badgeClass}">
+              ${cfg.label}
+            </span>
+
+            <div class="flex items-center gap-2">
+              ${fighter.senshu ? `
+                <div class="px-4 py-1.5 rounded-2xl bg-amber-400 text-slate-950 font-black text-sm sm:text-lg uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                  <span>⭐ SENSHU</span>
+                </div>
+              ` : ''}
+
+              ${fighter.winner ? `
+                <div class="px-4 py-1.5 rounded-2xl bg-emerald-500 text-slate-950 font-black text-sm sm:text-lg uppercase tracking-wider shadow-lg animate-alert">
+                  🏆 KACHI
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="my-2 text-center">
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-tight break-words">
+              ${escapeHtml(fighter.name || cfg.label)}
+            </h2>
+          </div>
+
+          <div class="flex-1 flex items-center justify-center my-1">
+            <div class="font-score text-[7.5rem] sm:text-[11rem] lg:text-[14rem] font-bold leading-none tracking-tight select-none">
+              ${fighter.score}
+            </div>
+          </div>
+
+          <div class="w-full">
+            ${tvPenaltiesHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ATUALIZAÇÃO GERAL DA INTERFACE
+    // =========================================================================
+    function updateTimerDisplaysOnly() {
+      const formatted = formatSeconds(state.timerRemaining);
+      const isAtoshi = state.timerRemaining > 0 && state.timerRemaining <= 15;
+      const isZero = state.timerRemaining <= 0;
+
+      const colorClass = isZero
+        ? 'text-red-500 animate-alert'
+        : isAtoshi
+          ? 'text-amber-400 animate-alert'
+          : state.timerRunning
+            ? 'text-emerald-400'
+            : 'text-white';
+
+      const adminTimer = document.getElementById('admin-timer-display');
+      const tvTimer = document.getElementById('tv-timer-display');
+      const adminAlert = document.getElementById('admin-timer-alert-label');
+      const tvSubstatus = document.getElementById('tv-timer-substatus');
+
+      if (adminTimer) {
+        adminTimer.textContent = formatted;
+        adminTimer.className = `font-score text-5xl sm:text-6xl font-bold tracking-wider leading-none ${colorClass}`;
+      }
+      if (tvTimer) {
+        tvTimer.textContent = formatted;
+        tvTimer.className = `font-score text-5xl sm:text-7xl lg:text-8xl font-bold tracking-wider leading-none ${colorClass}`;
+      }
+
+      let statusText = 'PAUSADO';
+      if (isZero) statusText = 'TEMPO ESGOTADO';
+      else if (isAtoshi && state.timerRunning) statusText = 'ATOSHI BARAKU (15s)';
+      else if (state.timerRunning) statusText = 'EM ANDAMENTO';
+
+      if (adminAlert) adminAlert.textContent = statusText;
+      if (tvSubstatus) tvSubstatus.textContent = statusText;
+    }
+
+    function updateHeaderAndStaticElements() {
+      const allowSettings = canChangeSettings();
+      const orgInput = document.getElementById('input-org-name');
+      const catInput = document.getElementById('input-category');
+      const btnAka = document.getElementById('btn-color-aka');
+      const btnAo = document.getElementById('btn-color-ao');
+      const btnSep = document.getElementById('btn-pen-separated');
+      const btnAcc3 = document.getElementById('btn-pen-acc3');
+      const btnAcc5 = document.getElementById('btn-pen-acc5');
+      const toggle8Pt = document.getElementById('toggle-8pt-rule');
+      const swapBtn = document.querySelector('button[onclick="swapSides()"]');
+      const clearResBtn = document.querySelector('button[onclick="clearSavedResults()"]');
+
+      [orgInput, catInput, btnAka, btnAo, btnSep, btnAcc3, btnAcc5, toggle8Pt, swapBtn, clearResBtn].forEach(el => {
+        if (!el) return;
+        el.disabled = !allowSettings;
+        if (!allowSettings) {
+          el.classList.add('opacity-80');
+        } else {
+          el.classList.remove('opacity-80');
+        }
+      });
+
+      if (orgInput && document.activeElement !== orgInput) orgInput.value = state.orgName;
+      if (catInput && document.activeElement !== catInput) catInput.value = state.category;
+
+      const roomBadge = document.getElementById('active-room-badge');
+      if (roomBadge) {
+        const creds = getAuthCredentials();
+        const rObj = creds.visitorRooms.find(r => r.id === getActiveRoomId());
+        roomBadge.textContent = rObj ? rObj.label : 'Principal';
+      }
+
+      const tvOrg = document.getElementById('tv-org-name');
+      const tvCat = document.getElementById('tv-category-name');
+      if (tvOrg) tvOrg.textContent = state.orgName || 'CAMPEONATO DE KARATÊ';
+      if (tvCat) tvCat.textContent = state.category || 'KUMITE';
+
+      const hasLogo = Boolean(state.logoDataUrl);
+      const adminLogo = document.getElementById('admin-logo-preview');
+      const adminFallback = document.getElementById('admin-logo-fallback');
+      const btnRemoveLogo = document.getElementById('btn-remove-logo');
+      const tvLogo = document.getElementById('tv-logo-img');
+      const tvFallback = document.getElementById('tv-logo-fallback');
+
+      if (hasLogo) {
+        adminLogo.src = state.logoDataUrl;
+        adminLogo.classList.remove('hidden');
+        adminFallback.classList.add('hidden');
+        btnRemoveLogo.classList.remove('hidden');
+
+        tvLogo.src = state.logoDataUrl;
+        tvLogo.classList.remove('hidden');
+        tvFallback.classList.add('hidden');
+      } else {
+        adminLogo.classList.add('hidden');
+        adminFallback.classList.remove('hidden');
+        btnRemoveLogo.classList.add('hidden');
+
+        tvLogo.classList.add('hidden');
+        tvFallback.classList.remove('hidden');
+      }
+
+      const btnToggle = document.getElementById('btn-timer-toggle');
+      if (btnToggle) {
+        if (state.timerRunning) {
+          btnToggle.innerHTML = '<span>⏸ PAUSAR</span>';
+          btnToggle.className = 'col-span-6 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-black text-sm uppercase tracking-wide shadow flex items-center justify-center gap-1.5 transition';
+        } else {
+          btnToggle.innerHTML = '<span>▶ INICIAR</span>';
+          btnToggle.className = 'col-span-6 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-sm uppercase tracking-wide shadow flex items-center justify-center gap-1.5 transition';
+        }
+      }
+
+      if (btnAka && btnAo) {
+        if (state.opponentColor === 'aka') {
+          btnAka.className = 'px-3 py-1 rounded-lg text-xs font-black transition bg-red-600 text-white shadow';
+          btnAo.className = 'px-3 py-1 rounded-lg text-xs font-black transition text-slate-400 hover:text-white';
+        } else {
+          btnAo.className = 'px-3 py-1 rounded-lg text-xs font-black transition bg-blue-600 text-white shadow';
+          btnAka.className = 'px-3 py-1 rounded-lg text-xs font-black transition text-slate-400 hover:text-white';
+        }
+      }
+
+      const activePenClass = 'py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition bg-amber-500 text-slate-950 border-amber-400 shadow';
+      const inactivePenClass = 'py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
+
+      if (btnSep && btnAcc3 && btnAcc5) {
+        btnSep.className = state.penaltyMode === 'separated' ? activePenClass : inactivePenClass;
+        btnAcc3.className = (state.penaltyMode === 'accumulated' && state.accumulatedMax === 3) ? activePenClass : inactivePenClass;
+        btnAcc5.className = (state.penaltyMode === 'accumulated' && state.accumulatedMax === 5) ? activePenClass : inactivePenClass;
+      }
+
+      if (toggle8Pt) toggle8Pt.checked = Boolean(state.auto8PtRule);
+    }
+
+    function renderAll() {
+      updateHeaderAndStaticElements();
+      updateTimerDisplaysOnly();
+
+      const leftKey = state.swappedSides ? 'opponent' : 'shiro';
+      const rightKey = state.swappedSides ? 'shiro' : 'opponent';
+
+      if (currentViewMode === 'admin') {
+        document.getElementById('admin-left-slot').innerHTML = buildAdminFighterCard(leftKey);
+        document.getElementById('admin-right-slot').innerHTML = buildAdminFighterCard(rightKey);
+      } else {
+        document.getElementById('tv-left-slot').innerHTML = buildTVFighterSide(leftKey);
+        document.getElementById('tv-right-slot').innerHTML = buildTVFighterSide(rightKey);
+      }
+      renderResultsModalList();
+    }
+
+    // =========================================================================
+    // UTILITÁRIOS (TOAST, MODAL DE CONFIRMAÇÃO E ESCAPE HTML)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-red-600 text-white border-red-400',
+        warning: 'bg-amber-500 text-slate-950 border-amber-300',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      toast.className = `px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold shadow-2xl transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      cancelBtn.onclick = close;
+      okBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (state.timerRunning && state.timerEndTimestamp) {
+        const rem = (state.timerEndTimestamp - Date.now()) / 1000;
+        if (rem <= 0) {
+          state.timerRemaining = 0;
+          state.timerRunning = false;
+          state.timerEndTimestamp = null;
+        } else {
+          state.timerRemaining = rem;
+        }
+      }
+
+      attachRoomSyncChannel(getActiveRoomId());
+      state = loadStateFromStorage();
+      if (isDedicatedTVTab) {
+        const leftAdmin = document.getElementById('admin-left-slot');
+        const rightAdmin = document.getElementById('admin-right-slot');
+        if (leftAdmin) leftAdmin.innerHTML = '';
+        if (rightAdmin) rightAdmin.innerHTML = '';
+      }
+      applyRoleAccessControl();
+      startTimerLoop();
+      setInterval(() => {
+        if (currentViewMode === 'tv' && !isAdminAuthorized()) {
+          try {
+            const raw = safeStorageGet(STORAGE_KEY);
+            if (raw && raw !== lastSyncedRaw) {
+              lastSyncedRaw = raw;
+              state = JSON.parse(raw);
+              renderAll();
+            }
+          } catch (e) {}
+        }
+      }, 150);
+    });
+  </script>
+</body>
+</html>
